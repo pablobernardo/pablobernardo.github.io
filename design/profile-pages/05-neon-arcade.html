@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo Bernardo — Neon arcade landing</title>
+<style>
+:root {
+  color-scheme: dark;
+  --base: #090b13;
+  --panel: #151d30;
+  --screen: #0c111f;
+  --edge: #364d70;
+  --ink: #edf5ff;
+  --muted: #bac9df;
+  --cyan: #60efff;
+  --magenta: #ff73bc;
+  --lime: #a6fa65;
+  --orange: #ffab69;
+  --yellow: #ffe973;
+  --violet: #c6a1ff;
+  --ice: #c0dcff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 38rem 26rem at 77% 11rem, #2b193e, transparent 76%),
+    radial-gradient(ellipse 35rem 24rem at 13% 13rem, #102e37, transparent 80%), var(--base);
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+}
+.frame { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+a { color: var(--ice); text-underline-offset: .23em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; z-index: 1; inset: .75rem auto auto 1rem; padding: .5rem .75rem; background: var(--screen); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.mast { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; padding-block: .55rem; border-bottom: 1px solid var(--edge); }
+.mark { margin: 0; font: 750 .9rem/1.4 var(--mono); letter-spacing: .1em; }
+.mark span { color: var(--cyan); }
+.mast nav { display: flex; gap: .45rem; }
+.mast nav a { --nav-accent: var(--cyan); display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: .3rem .65rem; border: 1px solid color-mix(in srgb, var(--nav-accent) 36%, #27213b); border-block-end: 2px solid color-mix(in srgb, var(--nav-accent) 62%, #27213b); background: color-mix(in srgb, var(--nav-accent) 9%, #171228); box-shadow: 0 2px 0 #070711; color: var(--nav-accent); font: 700 .72rem/1.35 var(--mono); letter-spacing: .045em; text-transform: uppercase; text-decoration: none; }
+.mast nav a[href="#skills"] { --nav-accent: var(--yellow); }
+.mast nav a[href="#contact"] { --nav-accent: var(--violet); }
+.mast nav a:hover { border-color: var(--nav-accent); background: color-mix(in srgb, var(--nav-accent) 18%, #171228); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 37%); align-items: center; gap: clamp(1.7rem, 4vw, 3.75rem); padding-block: clamp(2.2rem, 5vw, 4rem) clamp(2.2rem, 4.5vw, 3.3rem); }
+.hero-copy { container-type: inline-size; }
+.eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .65rem; margin: 0 0 .75rem; color: var(--cyan); font: 700 .77rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+.player-tag, .role-terminal { display: inline-flex; align-items: center; min-height: 2rem; }
+.player-tag { padding: .18rem .4rem; border: 1px solid #827139; color: var(--yellow); font-size: .67rem; }
+.role-terminal {
+  gap: .375rem; padding: .25rem .47rem;
+  padding-inline: clamp(.47rem, 2.7cqi, .75rem);
+  border: 1px solid #376371; background: repeating-linear-gradient(#77daff0a 0 1px, transparent 1px 3px) #0c1825;
+  box-shadow: inset 0 0 .4rem #050a12, inset 0 1px 0 #77daff26;
+  font-size: .71rem; line-height: 1.25; letter-spacing: .045em;
+}
+.role-prompt { color: #8fb0c7; }
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow {
+    --player-delay: .15s;
+    --player-duration: 1.15s;
+    --type-delay: calc(var(--player-delay) + var(--player-duration));
+    --type-duration: .6s;
+  }
+  .player-tag { animation: player-power-on var(--player-duration) ease-out var(--player-delay) both; }
+  /* Reveal 21 monospaced characters once the Player 01 animation has ended. */
+  .role-label { animation: role-type-in var(--type-duration) steps(21, end) var(--type-delay) both; }
+  .role-prompt { animation: prompt-blink var(--type-duration) step-end var(--type-delay) both; }
+  @keyframes prompt-blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: .2; }
+  }
+  @keyframes player-power-on {
+    0%, 100% { border-color: #827139; background-color: transparent; box-shadow: 0 0 0 transparent; }
+    42% { border-color: var(--yellow); background-color: #ffe97320; box-shadow: 0 0 .65rem #ffe97373; }
+  }
+  @keyframes role-type-in {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+}
+.hero h1 { margin: 0; font-size: clamp(2rem, 6vw, 4.5rem); font-size: clamp(2rem, 13cqi, 4.5rem); font-weight: 550; line-height: 1.07; letter-spacing: .005em; text-shadow: .04em .05em 0 #7651b5, .075em .09em 0 #3f265f; overflow-wrap: anywhere; }
+.hero h1 span { color: var(--ice); }
+.intro { max-width: 48ch; margin: 1rem 0 1.2rem; color: var(--muted); }
+.hero-link { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.75rem; padding: .45rem .75rem; border: 1px solid #fff3ae; background: var(--yellow); color: #141322; box-shadow: .2rem .2rem 0 #6b5422; font: 750 .82rem/1.4 var(--mono); text-decoration: none; }
+.hero-link:hover { background: #fff3ae; }
+.arcade { --stripe: var(--magenta); min-width: 0; border: 2px solid #60477e; background: #1b162b; box-shadow: .32rem .32rem 0 #38204b, .65rem .65rem 0 #080711; }
+.arcade-header, .marquee {
+  background-image: repeating-linear-gradient(0deg, #0b18251a 0 1px, transparent 1px 4px);
+  color: #0b1423;
+  font: 750 .75rem/1.3 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.arcade-header { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .55rem .8rem; background-color: var(--stripe); }
+.status-lights { display: flex; gap: 3px; }
+.status-lights i { width: 4px; height: 7px; background: currentColor; }
+.status-lights i:last-child { opacity: .48; }
+.arcade-screen { display: block; width: calc(100% - 1.25rem); height: auto; margin: .625rem; border: 1px solid var(--edge); background: var(--screen); }
+.arcade-workflow {
+  display: grid;
+  grid-template-columns: max-content minmax(min-content, .65fr) max-content minmax(min-content, .5fr) max-content minmax(min-content, 1.55fr);
+  grid-template-areas:
+    'idea entry discuss . . .'
+    '. . down . . rethink'
+    '. . build cycle test turn'
+    '. . . . exit .'
+    '. . . . enjoy .';
+  width: calc(100% - 1.25rem); margin: 0 .625rem .75rem; text-align: center;
+  container-type: inline-size; padding-inline: clamp(.24rem, 10% - 1.4rem, 1.05rem);
+  color: var(--ice); font: 650 .65rem/1.5 var(--mono); letter-spacing: .065em; text-transform: uppercase;
+}
+.workflow-node { display: flex; align-items: center; justify-content: center; gap: clamp(.3rem, 2cqi, .45rem); }
+.workflow-node svg { flex: 0 0 auto; width: .625rem; height: .625rem; fill: currentColor; color: var(--cyan); shape-rendering: crispEdges; }
+.workflow-enjoy svg { color: inherit; }
+.workflow-idea { grid-area: idea; }
+.workflow-entry { grid-area: entry; color: var(--cyan); }
+.workflow-discuss { grid-area: discuss; color: var(--ink); }
+.workflow-ai { color: var(--cyan); background: #60efff20; }
+.workflow-down { grid-area: down; color: var(--cyan); }
+.workflow-build { grid-area: build; }
+.workflow-cycle { grid-area: cycle; color: var(--cyan); }
+.workflow-test { grid-area: test; }
+.workflow-exit { grid-area: exit; color: var(--yellow); }
+.workflow-enjoy { grid-area: enjoy; color: var(--yellow); }
+.workflow-return {
+  grid-area: 1 / 4 / 4 / 7; position: relative; margin: calc(.5lh - .5px) 0 calc(.5lh - .5px) .2rem;
+  border-block-start: 1px solid var(--magenta); border-inline-end: 1px solid var(--magenta);
+}
+.workflow-return::before {
+  content: ''; position: absolute; inset-block-start: -.2rem; inset-inline-start: 0;
+  border-block: .2rem solid transparent; border-inline-end: .28rem solid var(--magenta);
+}
+.workflow-rethink { grid-area: rethink; padding-inline-end: .4rem; text-align: end; color: var(--magenta); }
+.workflow-turn { grid-area: turn; align-self: center; margin-inline-start: .2rem; border-block-start: 1px solid var(--magenta); }
+.skills-heading { display: flex; align-items: center; gap: .75rem; margin-block-end: .8rem; }
+.skills-heading h2 { margin: 0; font-family: var(--mono); font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.2; }
+.skills-heading::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--magenta) 38%, var(--violet) 70%, var(--edge)); }
+.skill-cards { --skill-gap: .8rem; --skill-columns: 3; display: grid; grid-template-columns: repeat(var(--skill-columns), minmax(0, 1fr)); gap: var(--skill-gap); list-style: none; margin: 0; padding: 0; }
+.skill-card, .skill-detail { --stripe: var(--cyan); }
+.skill-card { display: flex; position: relative; min-width: 0; flex-direction: column; border: 2px solid color-mix(in srgb, var(--stripe) 35%, var(--edge)); background: var(--panel); box-shadow: .2rem .2rem 0 color-mix(in srgb, var(--stripe) 22%, #05070c); }
+.skill-cards > [data-tone='web'] { --stripe: var(--magenta); }
+.skill-cards > [data-tone='systems'] { --stripe: var(--lime); }
+.skill-cards > [data-tone='terminal'] { --stripe: var(--orange); }
+.skill-cards > [data-tone='checks'] { --stripe: var(--yellow); }
+.skill-cards > [data-tone='ai'] { --stripe: var(--violet); }
+.marquee { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0; padding: .42rem .65rem; background-color: var(--stripe); }
+.marquee svg { width: 1rem; height: 1rem; flex: 0 0 auto; }
+.skill-screen { flex: 1; margin: .45rem; padding: .55rem .7rem; border: 1px solid color-mix(in srgb, var(--stripe) 22%, var(--edge)); background: var(--screen) linear-gradient(140deg, color-mix(in srgb, var(--stripe) 10%, var(--screen)), var(--screen) 64%); }
+.skill-screen h3 { margin: 0 0 .18rem; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.skill-screen p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.skill-card:has(.skill-trigger[aria-expanded='true']) { border-color: var(--stripe); }
+.skill-trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%;
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer;
+}
+.skill-trigger::after { content: ''; position: absolute; inset: 0; }
+.skill-trigger-mark, .skill-close > span {
+  display: grid; place-items: center; width: 1.3rem; height: 1.3rem;
+  border: 1px solid color-mix(in srgb, var(--stripe) 45%, var(--edge)); color: var(--stripe); font: 700 .9rem/1 var(--mono);
+}
+.skill-trigger-mark { flex: 0 0 auto; }
+.skill-trigger-mark::before { content: '+'; }
+.skill-trigger[aria-expanded='true'] .skill-trigger-mark::before { content: '−'; }
+.skill-detail {
+  position: relative; grid-column: 1 / -1; grid-row: 2; min-width: 0; border: 2px solid var(--stripe); background: var(--screen);
+  box-shadow: .25rem .25rem 0 color-mix(in srgb, var(--stripe) 28%, #05070c);
+}
+.skill-detail-trace {
+  display: none; position: absolute; z-index: 1; inset: -2px;
+  width: calc(100% + 4px); height: calc(100% + 4px); pointer-events: none; overflow: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-detail:not([hidden]) > .skill-detail-trace { display: block; }
+  .skill-detail-trace rect {
+    width: calc(100% - 2px); height: calc(100% - 2px); fill: none;
+    stroke: color-mix(in srgb, var(--stripe) 55%, white); stroke-width: 2; stroke-linecap: round;
+    stroke-dasharray: 4 96; filter: drop-shadow(0 0 2px var(--stripe)); opacity: 0;
+  }
+  .skill-detail.is-tracing .skill-detail-trace rect { animation: skill-detail-lap 2.2s linear; }
+  @keyframes skill-detail-lap {
+    from { stroke-dashoffset: 0; opacity: 0; }
+    10%, 87% { opacity: 1; }
+    to { stroke-dashoffset: -100; opacity: 0; }
+  }
+}
+.skill-detail-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .2rem .75rem .2rem .9rem;
+  border-bottom: 1px solid var(--stripe); background: color-mix(in srgb, var(--stripe) 16%, var(--screen));
+}
+.skill-detail-head h4 {
+  display: flex; align-items: center; gap: .55rem; min-width: 0; margin: 0;
+  color: var(--stripe); font: 750 .8rem/1.35 var(--mono); text-transform: uppercase;
+}
+.skill-detail-emblem {
+  flex: none; width: 2rem; height: 2rem; padding: .25rem;
+  border: 1px solid color-mix(in srgb, var(--stripe) 45%, var(--edge));
+  background: var(--screen);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-detail:not([hidden]) .skill-detail-emblem g { animation: skill-emblem-wake 460ms ease-out; }
+  @keyframes skill-emblem-wake {
+    from { transform: translateY(1px); opacity: .6; }
+    50% { transform: translateY(-1px); opacity: 1; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}
+.skill-close {
+  display: grid; place-items: center; flex: 0 0 auto; min-width: 2.75rem; min-height: 2.75rem;
+  padding: 0; border: 0; background: none; cursor: pointer;
+}
+.skill-close > span { background: var(--screen); }
+.skill-close:hover > span { background: color-mix(in srgb, var(--stripe) 12%, var(--screen)); }
+.skill-detail-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1rem; padding: .9rem; }
+.skill-detail-body p {
+  margin: 0; padding-block-start: .5rem; padding-inline: .75rem;
+  color: var(--muted); color: color-mix(in srgb, var(--muted) 75%, var(--stripe));
+  font-size: 1.125rem; line-height: 1.5;
+}
+.skill-loadout { display: grid; gap: .65rem; }
+.skill-loadout h5 { margin: 0 0 .3rem; color: var(--ice); font: 700 .7rem/1.3 var(--mono); }
+.skill-tech { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.skill-tech li { min-width: 0; }
+.skill-tech a {
+  display: flex; align-items: center; gap: .4rem; min-height: 2rem; padding: .26rem .45rem;
+  border: 1px solid var(--edge); background: var(--screen); color: var(--ink);
+  font: 600 .72rem/1.4 var(--sans); text-decoration: none; overflow-wrap: anywhere;
+}
+.skill-tech a::after {
+  content: ''; flex: 0 0 .4rem; height: .4rem; color: var(--tech, var(--stripe));
+  border-block-start: 1px solid; border-inline-end: 1px solid;
+  background: linear-gradient(135deg, transparent calc(50% - .5px), currentColor calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+}
+.skill-tech a:is(:hover, :focus-visible) { border-color: var(--stripe); color: var(--stripe); }
+.skill-tech a:focus-visible { outline-color: var(--stripe); outline-offset: 2px; }
+.skill-tech svg { flex: 0 0 auto; width: 1.25rem; height: 1.25rem; color: var(--tech, var(--cyan)); fill: currentColor; }
+.foot { display: grid; gap: .85rem; margin-block-start: 1.75rem; padding-block: 1.15rem 1.7rem; border-top: 1px solid var(--edge); text-align: center; }
+.foot-note { display: flex; align-items: center; gap: .45rem; max-width: 100%; margin: 0 auto; color: var(--muted); font-size: .875rem; }
+.foot-note svg { flex: 0 0 auto; width: 1.05rem; height: 1.05rem; color: var(--yellow); }
+.foot-credit { margin: 0; color: var(--muted); font-size: .8125rem; }
+.foot-credit a { color: #e9a1bd; }
+.contact-list { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; width: fit-content; max-width: 100%; list-style: none; margin: 0 auto; padding: .45rem .5rem .55rem; border: 1px solid #554371; background: #171228; box-shadow: .15rem .15rem 0 #070711; }
+.contact-list li { --key-color: var(--cyan); --key-base: #171228; display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border: 1px solid color-mix(in srgb, var(--key-color) 45%, #27213b); border-block-end: 2px solid var(--key-color); background: color-mix(in srgb, var(--key-color) 12%, var(--key-base)); color: var(--key-color); box-shadow: 0 2px 0 #080711; }
+.contact-list li:nth-child(2) { --key-color: #f3efe3; --key-base: #08090c; } /* GitHub */
+.contact-list li:nth-child(3) { --key-color: #64c0ff; } /* LinkedIn */
+.contact-list li:nth-child(4) { --key-color: #ff7880; } /* YouTube */
+.contact-list li:nth-child(5) { --key-color: #edf0f4; --key-base: #08090c; } /* X */
+.contact-list li:nth-child(6) { --key-color: #ff79c6; } /* Instagram */
+.contact-list li:nth-child(7) { --key-color: #729fff; } /* Facebook */
+.contact-list a { display: grid; place-items: center; place-self: stretch; color: inherit; }
+.contact-icon { width: 1.05rem; height: 1.05rem; }
+@media (max-width: 22rem) {
+  .contact-list { max-width: min(100%, 12rem); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .skill-card:hover, .arcade:hover {
+    --frame-highlight: color-mix(in srgb, var(--stripe) 66%, var(--edge));
+    border-color: var(--frame-highlight);
+  }
+  .contact-list li:hover {
+    border-color: var(--key-color);
+    background-color: color-mix(in srgb, var(--key-color) 25%, var(--key-base));
+    box-shadow: 0 2px 0 #080711, 0 0 .65rem color-mix(in srgb, var(--key-color) 45%, transparent);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .skill-card, .arcade { outline: 1px solid transparent; }
+  .skill-card:hover, .arcade:hover { outline-color: var(--frame-highlight); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .skill-card, .arcade { transition: border-color .15s ease-out, outline-color .15s ease-out; }
+  .contact-list li { transition: background-color .16s ease-out, border-color .16s ease-out, box-shadow .16s ease-out; }
+}
+@media (width > 48rem) {
+  /* Once open, the shared desktop row is sized by the tallest detail. */
+  .skill-cards:has(> .skill-detail:not([hidden])) > .skill-detail[hidden] { display: block; visibility: hidden; }
+}
+@media (max-width: 48rem) {
+  .hero { grid-template-columns: 1fr; }
+  .arcade { width: min(100%, 24rem); }
+  .skill-cards { --skill-columns: 2; }
+  .skill-detail { grid-row: var(--detail-row, 2); }
+}
+@media (max-width: 37rem) {
+  .skill-cards { --skill-columns: 1; }
+  .skill-detail { margin-block-start: calc(-1 * var(--skill-gap)); border-block-start: 0; }
+  .skill-detail-trace { inset-block-start: 0; height: calc(100% + 2px); }
+  .skill-detail-head { padding-inline: .75rem; }
+  .skill-detail-body { grid-template-columns: 1fr; gap: .75rem; padding: .75rem; }
+  .skill-detail-body p { padding-block-start: .25rem; padding-inline: .25rem; font-size: .9375rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="frame mast">
+  <p class="mark" aria-hidden="true">PB<span>.</span></p>
+  <nav aria-label="On this page">
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main class="frame" id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span class="player-tag" aria-hidden="true">Player 01</span>
+        <span class="role-terminal"><span class="role-prompt" aria-hidden="true">&gt;</span><span class="role-label">Web backend developer</span></span>
+      </p>
+      <h1 id="name" aria-label="Pablo Bernardo"><span>pablo</span>bernardo</h1>
+      <p class="intro">Building server-side applications, automating repetitive work, and wrangling infrastructure. Turning ideas into tested changes, with AI as a sounding board.</p>
+      <a class="hero-link" href="#skills">Explore skills <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="arcade">
+      <div class="arcade-header" aria-hidden="true">Developer mode <span class="status-lights"><i></i><i></i><i></i></span></div>
+      <svg class="arcade-screen" viewBox="0 0 320 148" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="neon-signal">
+            <stop stop-color="#60efff"/>
+            <stop offset="50%" stop-color="#c6a1ff"/>
+            <stop offset="100%" stop-color="#ff73bc"/>
+          </linearGradient>
+          <pattern id="pixel-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 .5H.5V12" fill="none" stroke="#1c3251"/></pattern>
+          <pattern id="scan-lines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5h4" stroke="#060b16" opacity=".28"/></pattern>
+        </defs>
+        <rect width="320" height="148" fill="#0c1425"/>
+        <rect x="12" y="12" width="296" height="124" fill="url(#pixel-grid)"/>
+        <path d="M106 47H73V31H49m57 66H79v19H42m172-65h24V32h39m-63 63h30v20h24m-103 10v12" fill="none" stroke="#4c739c" stroke-width="2"/>
+        <path d="M42 27h8v8h-8zm-8 85h8v8h-8z" fill="#60efff"/>
+        <path d="M277 28h8v8h-8zm-9 83h8v8h-8z" fill="#ff73bc"/>
+        <path d="M161 135h8v8h-8z" fill="#ffe973"/>
+        <path d="M111 22h100v8h8v88h-8v8H111v-8h-8V30h8z" fill="#060b16" transform="translate(5 6)"/>
+        <path d="M111 22h100v8h8v88h-8v8H111v-8h-8V30h8z" fill="#30234e" stroke="#c6a1ff" stroke-width="2"/>
+        <path d="M112 40h98v68h-98z" fill="#15132a"/>
+        <path d="M127 32h5m5 0h5m5 0h5m-14 84h46" stroke="#7aa9dc" stroke-width="2"/>
+        <path d="M137 58h6v6h-6zm-6 6h6v6h-6zm-6 6h6v6h-6zm6 6h6v6h-6zm6 6h6v6h-6zm36-30h6v12h-6zm-6 12h6v12h-6zm-6 12h6v12h-6zm-6 12h6v8h-6zm31-30h6v6h-6zm6 6h6v6h-6zm6 6h6v6h-6zm-6 6h6v6h-6zm-6 6h6v6h-6z" fill="url(#neon-signal)"/>
+        <rect width="320" height="148" fill="url(#scan-lines)"/>
+      </svg>
+      <div class="arcade-workflow" role="img" aria-label="Development workflow: Start with an idea and discuss it with AI. Build and test in a loop. To rethink the approach, return to the discussion. When the result is ready, enjoy it.">
+        <span class="workflow-node workflow-idea">
+          <svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M3 0h4v1h1v1h1v3H8v1H7v2H3V6H2V5H1V2h1V1h1zM4 9h2v1H4z"/></svg><span>Idea</span>
+        </span>
+        <span class="workflow-entry">→</span>
+        <span class="workflow-node workflow-discuss">
+          <svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 1h6v1h1v5H5v1H4v1H3V7H1V2h1zM3 3h1v2H3zm3 0h1v2H6z"/></svg><span>D<span class="workflow-ai">AI</span>SCUSS</span>
+        </span>
+        <span class="workflow-down">↓</span>
+        <span class="workflow-node workflow-build">
+          <svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 1h8v3H1zM0 5h4v4H0zM5 5h5v4H5z"/></svg><span>Build</span>
+        </span>
+        <span class="workflow-cycle">⇄</span>
+        <span class="workflow-node workflow-test">
+          <svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M8 1h2v2H8v2H6v2H4v2H2V7H0V5h2v2h2V5h2V3h2z"/></svg><span>Test</span>
+        </span>
+        <span class="workflow-turn"></span>
+        <span class="workflow-return"></span>
+        <span class="workflow-rethink">Rethink</span>
+        <span class="workflow-exit">↓</span>
+        <span class="workflow-node workflow-enjoy">
+          <svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M4 0h2v3h1v1h3v2H7v1H6v3H4V7H3V6H0V4h3V3h1z"/></svg><span>Enjoy</span>
+        </span>
+      </div>
+    </div>
+  </section>
+  <section class="skills" id="skills" aria-labelledby="skills-title">
+    <div class="skills-heading"><h2 id="skills-title">Skill select</h2></div>
+    <p class="sr-only" id="skill-link-note">Opens in a new tab.</p>
+    <ul class="skill-cards" role="list">
+      <li class="skill-card">
+        <p class="marquee" aria-hidden="true">01 / Server <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></p>
+        <div class="skill-screen">
+          <h3><button class="skill-trigger" type="button" aria-expanded="false" aria-controls="backend-detail">Backend &amp; data <span class="skill-trigger-mark" aria-hidden="true"></span></button></h3>
+          <p>Server-side logic, APIs, and data access.</p>
+        </div>
+      </li>
+      <li class="skill-detail" role="presentation" hidden>
+        <svg class="skill-detail-trace" aria-hidden="true" focusable="false"><rect x="1" y="1" pathLength="100"/></svg>
+        <section class="skill-detail-content" id="backend-detail" aria-labelledby="backend-detail-title">
+          <div class="skill-detail-head">
+            <h4 id="backend-detail-title">
+              <svg class="skill-detail-emblem" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+                <g><path fill="#48dcff" d="M4 1h8v1h2v2h1v9h-1v2H2v-2H1V4h1V2h2z"/><path fill="#17487d" d="M2 5h12v2H2zm0 4h12v2H2z"/><path fill="#c7fd83" d="M11 7h2v1h-2zm0 4h2v1h-2z"/><path fill="#d2fbff" d="M4 2h8v2H4z"/></g>
+              </svg>
+              <span>Backend &amp; data loadout</span>
+            </h4>
+            <button type="button" class="skill-close" aria-label="Close details"><span aria-hidden="true">×</span></button>
+          </div>
+          <div class="skill-detail-body">
+            <p>Building the logic behind web apps, designing APIs, and organizing the data they rely on.</p>
+            <div class="skill-loadout">
+              <div>
+                <h5>Backend</h5>
+                <ul class="skill-tech" role="list">
+                  <li style="--tech: #b6a8ff">
+                    <a href="https://php.net/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 3h14v10H1zM2 5v7h12V5z"/><path d="M4 6h2v2H4zm2 2h2v2H6zm-2 2h2v1H4zm5 0h3v1H9z"/></svg>PHP
+                    </a>
+                  </li>
+                  <li style="--tech: #ff8291">
+                    <a href="https://laravel.com/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 2h5v5h5v5H7v2H2zM3 3v10h3V8h5V8H6V3z"/><path d="M10 3h4v4h-1V4h-3zm2 6h2v2h-2z"/></svg>Laravel
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h5>Databases</h5>
+                <ul class="skill-tech" role="list">
+                  <li style="--tech: #72d4ff">
+                    <a href="https://github.com/mysql/mysql-server" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M4 3h6v1h2v1h1v2h2v1h-3v2h-2v1h-1v2H7v-2H5v-1H4V9H3v2H1V8h2V6h1z"/><path fill="var(--screen)" d="M10 5h1v1h-1z"/></svg>MySQL
+                    </a>
+                  </li>
+                  <li style="--tech: #91b9ff">
+                    <a href="https://postgresql.org/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M3 2h10v1h2v7h-3V8h-1v5h-1v2H7v-2h2v-3H6V8H5v2H1V3h2z"/><path fill="var(--screen)" d="M5 5h2v2H5zm4 0h2v2H9z"/></svg>PostgreSQL
+                    </a>
+                  </li>
+                  <li style="--tech: #ff8291">
+                    <a href="https://redis.io/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M6 2h4v1h3v1h2v2h-2v1h-3v1H6V7H3V6H1V4h2V3h3zM1 7h2v1h3v1h4V8h3V7h2v2h-2v1h-3v1H6v-1H3V9H1zm0 3h2v1h3v1h4v-1h3v-1h2v2h-2v1h-3v1H6v-1H3v-1H1z"/></svg>Redis
+                    </a>
+                  </li>
+                  <li style="--tech: #ffba81">
+                    <a href="https://learn.microsoft.com/en-us/sql/sql-server/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 2h14v5H1zm1 1v3h12V3zM1 9h14v5H1zm1 1v3h12v-3z"/><path d="M3 4h2v1H3zm0 7h2v1H3zm5-7h4v1H8zm0 7h4v1H8z"/></svg>SQL Server
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </li>
+      <li class="skill-card" data-tone="web">
+        <p class="marquee" aria-hidden="true">02 / Web <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 0v11m3-7h5m-5 3h3"/></svg></p>
+        <div class="skill-screen">
+          <h3><button class="skill-trigger" type="button" aria-expanded="false" aria-controls="web-detail">Web interfaces &amp; content <span class="skill-trigger-mark" aria-hidden="true"></span></button></h3>
+          <p>Web interfaces and content management.</p>
+        </div>
+      </li>
+      <li class="skill-detail" data-tone="web" role="presentation" hidden>
+        <svg class="skill-detail-trace" aria-hidden="true" focusable="false"><rect x="1" y="1" pathLength="100"/></svg>
+        <section class="skill-detail-content" id="web-detail" aria-labelledby="web-detail-title">
+          <div class="skill-detail-head">
+            <h4 id="web-detail-title">
+              <svg class="skill-detail-emblem" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+                <g><path fill="#ff83cf" d="M1 2h14v12H1z"/><path fill="#331b45" d="M2 6h12v7H2z"/><path fill="#fff099" d="M3 3h1v2H3zm2 0h1v2H5z"/><path fill="#ffac69" d="M3 7h4v5H3z"/><path fill="#9eeeff" d="M8 7h5v2H8zm0 3h4v1H8z"/></g>
+              </svg>
+              <span>Web interfaces &amp; content loadout</span>
+            </h4>
+            <button type="button" class="skill-close" aria-label="Close details"><span aria-hidden="true">×</span></button>
+          </div>
+          <div class="skill-detail-body">
+            <p>Building interfaces, admin panels, and storefronts that make everyday tasks easier.</p>
+            <div class="skill-loadout">
+              <div>
+                <h5>Interfaces</h5>
+                <ul class="skill-tech" role="list">
+                  <li style="--tech: #ffe973">
+                    <a href="https://filamentphp.com/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M2 2h12v3H6v3h5v3H6v3H2z"/></svg>Filament PHP
+                    </a>
+                  </li>
+                  <li style="--tech: #70adff">
+                    <a href="https://typescriptlang.org/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 1h14v14H1zM3 5h5v1H6v6H5V6H3zm6 0h4v1h-3v2h3v4H9v-1h3V9H9z"/></svg>TypeScript
+                    </a>
+                  </li>
+                  <li style="--tech: #60efff">
+                    <a href="https://react.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><ellipse cx="8" cy="8" rx="7" ry="3"/><ellipse cx="8" cy="8" rx="7" ry="3" transform="rotate(60 8 8)"/><ellipse cx="8" cy="8" rx="7" ry="3" transform="rotate(120 8 8)"/></g><path d="M7 7h2v2H7z"/></svg>React
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h5>Content &amp; commerce</h5>
+                <ul class="skill-tech" role="list">
+                  <li style="--tech: #8ecfff">
+                    <a href="https://wordpress.org/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5 1h6v1h2v2h2v8h-2v2h-2v1H5v-1H3v-2H1V4h2V2h2zm-2 4h1v3h1v3h2V8h2v3h2V8h1V5h-1v3h-1V6H8v2H7v2H6V7H5V5z"/></svg>WordPress
+                    </a>
+                  </li>
+                  <li style="--tech: #c6a1ff">
+                    <a href="https://woocommerce.com/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 2h14v10h-4v3l-3-3H1zm2 3h1v2h1v2h1V7h1V6h2v3h1V7h1V5h2v2h-1v2h-1v2H9V9H8V8H7v2H5V9H4V7H3z"/></svg>WooCommerce
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </li>
+      <li class="skill-card" data-tone="systems">
+        <p class="marquee" aria-hidden="true">03 / Systems <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M6 7h2m-2 10h2m7-10h3m-3 10h3"/></svg></p>
+        <div class="skill-screen">
+          <h3><button class="skill-trigger" type="button" aria-expanded="false" aria-controls="systems-detail">Infrastructure <span class="skill-trigger-mark" aria-hidden="true"></span></button></h3>
+          <p>Containers, web servers, and application environments.</p>
+        </div>
+      </li>
+      <li class="skill-detail" data-tone="systems" role="presentation" hidden>
+        <svg class="skill-detail-trace" aria-hidden="true" focusable="false"><rect x="1" y="1" pathLength="100"/></svg>
+        <section class="skill-detail-content" id="systems-detail" aria-labelledby="systems-detail-title">
+          <div class="skill-detail-head">
+            <h4 id="systems-detail-title">
+              <svg class="skill-detail-emblem" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+                <g><path fill="#acfa77" d="M2 1h12v6H2zm0 8h12v6H2z"/><path fill="#244c45" d="M3 2h10v4H3zm0 8h10v4H3z"/><path fill="#77ffdb" d="M4 3h2v2H4zm0 8h2v2H4z"/><path fill="#fff099" d="M10 3h2v2h-2zm0 8h2v2h-2z"/></g>
+              </svg>
+              <span>Infrastructure loadout</span>
+            </h4>
+            <button type="button" class="skill-close" aria-label="Close details"><span aria-hidden="true">×</span></button>
+          </div>
+          <div class="skill-detail-body">
+            <p>Setting up environments to run web apps and services reliably.</p>
+            <div class="skill-loadout">
+              <div>
+                <h5>Application environments</h5>
+                <ul class="skill-tech" role="list">
+                  <li style="--tech: #72d4ff">
+                    <a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M1 7h10V5h2v2h3v2h-2v2h-2v2H3v-1H2v-2H1zm3-3h2v2H4zm3 0h2v2H7zm0-3h2v2H7z"/></svg>Docker
+                    </a>
+                  </li>
+                  <li style="--tech: #ffab69">
+                    <a href="https://proxmox.com/en/proxmox-virtual-environment" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M1 2h4v2h2v2h2V4h2V2h4v2h-2v2h-2v4h2v2h2v2h-4v-2H9v-2H7v2H5v2H1v-2h2v-2h2V6H3V4H1z"/></svg>Proxmox
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h5>Web servers</h5>
+                <ul class="skill-tech" role="list">
+                  <li style="--tech: #a6fa65">
+                    <a href="https://nginx.org/en/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M6 1h4v1h2v1h2v2h1v6h-1v2h-2v1h-2v1H6v-1H4v-1H2v-2H1V5h1V3h2V2h2zm-2 4v6h2V8h1v1h1v1h1v1h2V5H9v3H8V7H7V6H6V5z"/></svg>NGINX
+                    </a>
+                  </li>
+                  <li style="--tech: #ff82a6">
+                    <a href="https://httpd.apache.org/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M13 1h2v4h-1v2h-2v2h-2v2H8v2H5v2H2v-2h2v-2h2V9h2V7h2V5h2V3h1z"/><path fill="#ffe973" d="M9 10h3v1H9zM11 8h3v1h-3z"/></svg>Apache
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </li>
+      <li class="skill-card" data-tone="terminal">
+        <p class="marquee" aria-hidden="true">04 / Workflow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></p>
+        <div class="skill-screen">
+          <h3><button class="skill-trigger" type="button" aria-expanded="false" aria-controls="terminal-detail">Terminal automation <span class="skill-trigger-mark" aria-hidden="true"></span></button></h3>
+          <p>Scripts and repeatable command-line workflows.</p>
+        </div>
+      </li>
+      <li class="skill-detail" data-tone="terminal" role="presentation" hidden>
+        <svg class="skill-detail-trace" aria-hidden="true" focusable="false"><rect x="1" y="1" pathLength="100"/></svg>
+        <section class="skill-detail-content" id="terminal-detail" aria-labelledby="terminal-detail-title">
+          <div class="skill-detail-head">
+            <h4 id="terminal-detail-title">
+              <svg class="skill-detail-emblem" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+                <g><path fill="#ffad6e" d="M1 2h14v12H1z"/><path fill="#332128" d="M2 5h12v8H2z"/><path fill="#fff096" d="M3 6h2v1h1v1h1v2H6v1H5v1H3v-2h1V9h1V8H4V7H3z"/><path fill="#9bffd7" d="M8 11h4v1H8z"/><path fill="#fff1d2" d="M3 3h2v1H3z"/></g>
+              </svg>
+              <span>Terminal automation loadout</span>
+            </h4>
+            <button type="button" class="skill-close" aria-label="Close details"><span aria-hidden="true">×</span></button>
+          </div>
+          <div class="skill-detail-body">
+            <p>Turning repetitive manual tasks into commands and workflows that are easy to run again.</p>
+            <div class="skill-loadout">
+              <div>
+                <h5>Scripting</h5>
+                <ul class="skill-tech" role="list">
+                  <li style="--tech: #79c5ff">
+                    <a href="https://python.org/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M4 1h7v1h1v5H5v3H1V5h3zm2 2v1h1V3z" fill-rule="evenodd"/><path d="M12 5h3v6h-3v4H5v-1H4V9h7V5zm-3 7v1h1v-1z" fill="#ffe973" fill-rule="evenodd"/></svg>Python
+                    </a>
+                  </li>
+                  <li style="--tech: #a6fa65">
+                    <a href="https://tiswww.case.edu/php/chet/bash/bashtop.html" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5 1h7v1h2v2h1v9h-3v2H4v-2H1V4h2V2h2zm-2 4v7h10V5zm2 1h1v1h1v1h1v1H7v1H5V9h1V8H5zm4 4h3v1H9z"/></svg>Bash
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </li>
+      <li class="skill-card" data-tone="checks">
+        <p class="marquee" aria-hidden="true">05 / Checks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg></p>
+        <div class="skill-screen">
+          <h3><button class="skill-trigger" type="button" aria-expanded="false" aria-controls="checks-detail">Testing &amp; CI <span class="skill-trigger-mark" aria-hidden="true"></span></button></h3>
+          <p>Automated tests and continuous integration.</p>
+        </div>
+      </li>
+      <li class="skill-detail" data-tone="checks" role="presentation" hidden>
+        <svg class="skill-detail-trace" aria-hidden="true" focusable="false"><rect x="1" y="1" pathLength="100"/></svg>
+        <section class="skill-detail-content" id="checks-detail" aria-labelledby="checks-detail-title">
+          <div class="skill-detail-head">
+            <h4 id="checks-detail-title">
+              <svg class="skill-detail-emblem" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+                <g><path fill="#ffcf63" d="M2 2h12v13H2z"/><path fill="#fff0b0" d="M3 4h10v10H3z"/><path fill="#9c65e5" d="M5 1h6v4H5z"/><path fill="#287c67" d="M10 6h2v2h-1v1h-1v1H9v2H7v-1H6v-1H5V8h2v1h1V8h1V7h1z"/></g>
+              </svg>
+              <span>Testing &amp; CI loadout</span>
+            </h4>
+            <button type="button" class="skill-close" aria-label="Close details"><span aria-hidden="true">×</span></button>
+          </div>
+          <div class="skill-detail-body">
+            <p>Testing how code behaves and automating checks to catch regressions before changes ship.</p>
+            <div class="skill-loadout">
+              <div>
+                <h5>Testing</h5>
+                <ul class="skill-tech" role="list">
+                  <li style="--tech: #ff8291">
+                    <a href="https://pestphp.com/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M4 1h2v2h4V1h2v4h2v2h2v2h-2v2h1v2h-2v-1h-2v2H5v-2H3v1H1v-2h1V9H0V7h2V5h2zm1 6v2h2V7zm4 0v2h2V7z"/></svg>Pest
+                    </a>
+                  </li>
+                  <li style="--tech: #adbdff">
+                    <a href="https://jestjs.io/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M5 1h6v2H9v3h1v2h2v2h2v4H2v-4h2V8h2V6h1V3H5zm-1 10v1h8v-1z"/><path fill="#ff8291" d="M7 8h2v2H7z"/></svg>Jest
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h5>Continuous integration</h5>
+                <ul class="skill-tech" role="list">
+                  <li style="--tech: #82ccff">
+                    <a href="https://docs.github.com/actions" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M1 1h5v5H1zm1 1v3h3V2zm8 7h5v5h-5zm1 1v3h3v-3z"/><path d="M3 6h1v3h1v2h5v1H4v-2H3zM7 2h7v1H7zm4 2h3v1h-3z"/></svg>GitHub Actions
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </li>
+      <li class="skill-card" data-tone="ai">
+        <p class="marquee" aria-hidden="true">06 / AI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" focusable="false"><path d="m11 3 2.4 5.6L19 11l-5.6 2.4L11 19l-2.4-5.6L3 11l5.6-2.4L11 3Zm7 14h5m-2.5-2.5v5"/></svg></p>
+        <div class="skill-screen">
+          <h3><button class="skill-trigger" type="button" aria-expanded="false" aria-controls="ai-detail">AI-assisted development <span class="skill-trigger-mark" aria-hidden="true"></span></button></h3>
+          <p>AI-assisted coding, with changes reviewed and tested.</p>
+        </div>
+      </li>
+      <li class="skill-detail" data-tone="ai" role="presentation" hidden>
+        <svg class="skill-detail-trace" aria-hidden="true" focusable="false"><rect x="1" y="1" pathLength="100"/></svg>
+        <section class="skill-detail-content" id="ai-detail" aria-labelledby="ai-detail-title">
+          <div class="skill-detail-head">
+            <h4 id="ai-detail-title">
+              <svg class="skill-detail-emblem" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+                <g><path fill="#b68aff" d="M7 6h8v7h-2v2h-1v-1h-1v-1H7z"/><path fill="#91efff" d="M1 2h9v7H5v1H4v1H3V9H1z"/><path fill="#343055" d="M3 5h1v1H3zm2 0h1v1H5zm2 0h1v1H7zm3 5h3v1h-3z"/><path fill="#fff194" d="M12 1h1v1h2v1h-2v2h-1V3h-1V2h1z"/></g>
+              </svg>
+              <span>AI-assisted development loadout</span>
+            </h4>
+            <button type="button" class="skill-close" aria-label="Close details"><span aria-hidden="true">×</span></button>
+          </div>
+          <div class="skill-detail-body">
+            <p>Exploring ideas with AI, then reviewing and testing the resulting code before shipping.</p>
+            <div class="skill-loadout">
+              <div>
+                <h5>AI-assisted tools</h5>
+                <ul class="skill-tech" role="list">
+                  <li style="--tech: #c6a1ff">
+                    <a href="https://pi.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M2 4h2V3h11v2h-3v6h1v2h2v1h-4v-1h-1V5H6v6H5v3H2v-2h2V5H2z"/></svg>Pi Agent
+                    </a>
+                  </li>
+                  <li style="--tech: #ff82a6">
+                    <a href="https://github.com/Gentleman-Programming/gentle-shell" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+                        <path fill="#a6fa65" d="M8 8h2v3H9v2H8v2H6v-2h1v-2h1zM2 9h3v1h2v2H4v-1H2zm8 3h1v-1h3v2h-2v1h-2z"/>
+                        <path d="M6 1h5v1h2v2h1v3h-1v2h-2v1H7V9H5V8H4V6H3V4h1V2h2z"/>
+                        <path fill="#ffd2df" d="M6 3h5v1h1v3h-2v1H7V7H6V5h2v2h2V5H9V4H6z"/>
+                      </svg>Gentle Shell
+                    </a>
+                  </li>
+                  <li style="--tech: #82ccff">
+                    <a href="https://github.com/Gentleman-Programming/gentle-ai" target="_blank" rel="noopener noreferrer" aria-describedby="skill-link-note">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+                        <path fill="#ffb6b0" d="M5 2h2v1h1v1h1V3h1V2h2v1h2v2h1v5h-1v2h-2v2h-2v-1H9v-1H8v1H7v1H5v-1H3v-2H2V9H1V6h1V4h1V3h2z"/>
+                        <path fill="#a34a62" d="M8 4h1v3H8v2h1v3H8v-2H7V6h1zM4 5h2v1H5v2H3V7h1zm-1 5h3v2H5v-1H3zm9-5h1v2h1v1h-2V7h-2V6h2zm-2 5h3v1h-2v2h-1z"/>
+                      </svg>Gentle AI
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer id="contact" class="frame foot" aria-label="Contact">
+  <p class="foot-note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <path d="M10 13a4 4 0 0 0 5.66 0l3-3A4 4 0 0 0 13 4.34l-1.5 1.5m2.5 5.16a4 4 0 0 0-5.66 0l-3 3A4 4 0 0 0 11 19.66l1.5-1.5"/>
+    </svg>
+    <span>Find me at the links below.</span>
+  </p>
+  <ul class="contact-list" role="list" aria-label="Contact channels">
+    <li title="Website"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="sr-only">Website</span></li>
+    <li title="GitHub profile">
+      <a href="https://github.com/pablobernardo">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.334-5.466-5.932 0-1.31.468-2.382 1.236-3.222-.124-.303-.536-1.524.118-3.176 0 0 1.008-.322 3.3 1.23a11.52 11.52 0 0 1 3.003-.404c1.02.005 2.045.138 3.003.404 2.29-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.912 1.235 3.222 0 4.61-2.805 5.628-5.478 5.922.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .32.216.694.825.576C20.565 22.092 24 17.592 24 12.297 24 5.67 18.627.297 12 .297Z"/></svg>
+        <span class="sr-only">GitHub profile</span>
+      </a>
+    </li>
+    <li title="LinkedIn"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5.5" cy="5.5" r="1.75"/><path d="M4 9h3v11H4zm5 0h3v1.5c.6-1 1.8-1.8 3.3-1.8 3 0 4.7 1.8 4.7 5V20h-3v-6c0-1.6-.7-2.5-2-2.5-1.5 0-3 1-3 2.8V20H9z"/></svg><span class="sr-only">LinkedIn</span></li>
+    <li title="YouTube"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><span class="sr-only">YouTube</span></li>
+    <li title="X / Twitter"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 1.2h3.7l-8 9.1L24 22.8h-7.4l-5.8-7.5-6.6 7.5H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg><span class="sr-only">X / Twitter</span></li>
+    <li title="Instagram"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="sr-only">Instagram</span></li>
+    <li title="Facebook"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 22v-9h3l.5-3.5H14V7.2c0-1 .4-1.7 1.8-1.7H18V2.4A22 22 0 0 0 15.1 2C12.2 2 10 3.8 10 7v2.5H7V13h3v9z"/></svg><span class="sr-only">Facebook</span></li>
+  </ul>
+  <p class="foot-credit"><span aria-hidden="true">🌹</span> Site built with <a href="https://github.com/Gentleman-Programming/gentle-ai">Gentle AI</a></p>
+</footer>
+<script>
+  const playerTag = document.querySelector('.player-tag');
+  const openingRow = playerTag.closest('.eyebrow');
+  const canReplay = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+  playerTag.addEventListener('pointerenter', (event) => {
+    if (!canReplay.matches || event.pointerType === 'touch') return;
+
+    const animations = openingRow.getAnimations({ subtree: true });
+    if (!animations.length || animations.some((animation) => animation.playState !== 'finished')) return;
+
+    // Replay the same CSS timeline without interrupting an active sequence.
+    for (const animation of animations) {
+      animation.currentTime = 0;
+      animation.play();
+    }
+  });
+
+  const skillGrid = document.querySelector('.skill-cards');
+  const detailMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const detailReplayDelay = 3000;
+  let selectedSkill = null;
+  let detailInView = false;
+  let detailNeedsFirstLap = false;
+  let hoveringDetailLink = false;
+  let detailReplay = null;
+
+  function stopDetailTrace() {
+    clearTimeout(detailReplay);
+    detailReplay = null;
+    selectedSkill?.panel.classList.remove('is-tracing');
+  }
+
+  function canTraceDetail() {
+    const focusedLink = document.activeElement?.matches('.skill-tech a') &&
+      selectedSkill?.panel.contains(document.activeElement);
+    return selectedSkill && detailMotion.matches && !document.hidden && !hoveringDetailLink && !focusedLink;
+  }
+
+  function updateDetailReplay() {
+    if (!detailInView || !canTraceDetail()) {
+      stopDetailTrace();
+      return;
+    }
+    if (detailNeedsFirstLap) {
+      detailNeedsFirstLap = false;
+      selectedSkill.panel.classList.add('is-tracing');
+      return;
+    }
+    if (detailReplay !== null || selectedSkill.panel.classList.contains('is-tracing')) return;
+
+    detailReplay = setTimeout(() => {
+      detailReplay = null;
+      if (detailInView && canTraceDetail()) selectedSkill.panel.classList.add('is-tracing');
+    }, detailReplayDelay);
+  }
+
+  const detailObserver = new IntersectionObserver((entries) => {
+    const current = entries.find(({ target }) => target === selectedSkill?.panel);
+    if (!current) return;
+    detailInView = current.isIntersecting;
+    updateDetailReplay();
+  });
+
+  skillGrid.addEventListener('animationend', (event) => {
+    if (event.animationName !== 'skill-detail-lap' || !selectedSkill?.panel.contains(event.target)) return;
+    selectedSkill.panel.classList.remove('is-tracing');
+    updateDetailReplay();
+  });
+  skillGrid.addEventListener('focusin', updateDetailReplay);
+  skillGrid.addEventListener('focusout', () => queueMicrotask(updateDetailReplay));
+  document.addEventListener('visibilitychange', updateDetailReplay);
+  detailMotion.addEventListener('change', updateDetailReplay);
+
+  function placeSkillDetail(skill) {
+    const columns = Number(getComputedStyle(skillGrid).getPropertyValue('--skill-columns'));
+    skill.panel.style.setProperty('--detail-row', 2 + Math.floor(skill.index / columns));
+  }
+
+  function selectSkill(skill) {
+    stopDetailTrace();
+    detailObserver.disconnect();
+    detailInView = false;
+    detailNeedsFirstLap = Boolean(skill);
+    hoveringDetailLink = false;
+    if (selectedSkill) {
+      selectedSkill.trigger.setAttribute('aria-expanded', 'false');
+      selectedSkill.panel.hidden = true;
+    }
+    selectedSkill = skill;
+    if (!skill) return;
+
+    placeSkillDetail(skill);
+    skill.panel.hidden = false;
+    skill.trigger.setAttribute('aria-expanded', 'true');
+    skill.trigger.scrollIntoView({ block: 'nearest' });
+    detailObserver.observe(skill.panel);
+  }
+
+  skillGrid.querySelectorAll('.skill-trigger').forEach((trigger, index) => {
+    const details = document.getElementById(trigger.getAttribute('aria-controls'));
+    const skill = { trigger, index, panel: details.closest('.skill-detail') };
+    trigger.addEventListener('click', () => selectSkill(selectedSkill === skill ? null : skill));
+    details.querySelectorAll('.skill-tech a').forEach((link) => {
+      function trackLinkHover(event) {
+        if (selectedSkill !== skill || event.pointerType === 'touch') return;
+        hoveringDetailLink = event.type === 'pointerenter';
+        updateDetailReplay();
+      }
+      link.addEventListener('pointerenter', trackLinkHover);
+      link.addEventListener('pointerleave', trackLinkHover);
+    });
+    details.querySelector('.skill-close').addEventListener('click', () => {
+      selectSkill(null);
+      trigger.focus();
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    if (selectedSkill) placeSkillDetail(selectedSkill);
+  });
+</script>
+</body>
+</html>

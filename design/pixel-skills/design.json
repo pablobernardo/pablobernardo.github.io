@@ -1,0 +1,9 @@
+{
+  "title": "Pixel art skills — Pablo Bernardo",
+  "brief": "Pixel-art visual of Pablo Bernardo's developer skills (backend, frontend/UI, databases, infra, CMS) for his GitHub profile, as three HTML design directions",
+  "artboards": [
+    { "file": "01-rpg-inventory.html", "title": "RPG inventory sheet", "tradeoff": "Nostalgic and information-dense, every skill visible as an item slot; small tiles reduce immediate visual impact", "width": 1440, "height": 900 },
+    { "file": "02-arcade-select.html", "title": "Arcade skill select", "tradeoff": "Bold arcade-cabinet impact with CRT scanlines and clear category colors; less detail per individual skill", "width": 1440, "height": 900 },
+    { "file": "03-pixel-city.html", "title": "Stack City skyline", "tradeoff": "Memorable scene-based metaphor with a walking character; skills are grouped in buildings rather than listed exhaustively", "width": 1440, "height": 900 }
+  ]
+}

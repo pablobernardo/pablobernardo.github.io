@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pablo Bernardo — Arcade skills landing</title>
+<style>
+:root {
+  color-scheme: dark;
+  --base: #090b13;
+  --panel: #151d30;
+  --screen: #0c111f;
+  --edge: #364d70;
+  --ink: #edf5ff;
+  --muted: #bac9df;
+  --cyan: #66e4f2;
+  --electric: #a4b5ff;
+  --ice: #b6dcff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 44rem 27rem at 76% 10rem, #172844, transparent 80%), var(--base);
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+}
+.frame { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+a { color: var(--ice); text-underline-offset: .23em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; z-index: 1; inset: .75rem auto auto 1rem; padding: .5rem .75rem; background: var(--screen); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.mast { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; padding-block: .55rem; border-bottom: 1px solid var(--edge); }
+.mark { margin: 0; font: 750 .9rem/1.4 var(--mono); letter-spacing: .1em; }
+.mark span { color: var(--cyan); }
+nav { display: flex; gap: 1rem; }
+nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 37%); align-items: center; gap: clamp(1.7rem, 4vw, 3.75rem); padding-block: clamp(2.2rem, 5vw, 4rem) clamp(2.2rem, 4.5vw, 3.3rem); }
+.hero-copy { container-type: inline-size; }
+.eyebrow { margin: 0 0 .75rem; color: var(--cyan); font: 700 .77rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 6vw, 4.5rem); font-size: clamp(2rem, 13cqi, 4.5rem); font-weight: 550; line-height: 1.07; letter-spacing: .005em; text-shadow: .045em .06em 0 #344b95; overflow-wrap: anywhere; }
+.hero h1 span { color: var(--ice); }
+.intro { max-width: 48ch; margin: 1rem 0 1.2rem; color: var(--muted); }
+.hero-link { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.75rem; padding: .45rem .75rem; border: 1px solid #6590bf; border-inline-start: .25rem solid var(--cyan); background: #162a46; color: var(--ink); font: 650 .82rem/1.4 var(--mono); text-decoration: none; }
+.hero-link:hover { background: #213956; }
+.hero-link span { color: var(--cyan); }
+.arcade { min-width: 0; border: 2px solid var(--edge); background: var(--panel); box-shadow: .35rem .35rem 0 #05070c; }
+.arcade-header, .marquee {
+  background-image: repeating-linear-gradient(0deg, #0b18251a 0 1px, transparent 1px 4px);
+  color: #0b1423;
+  font: 750 .75rem/1.3 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.arcade-header { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .55rem .8rem; background-color: var(--cyan); }
+.status-lights { display: flex; gap: 3px; }
+.status-lights i { width: 4px; height: 7px; background: currentColor; }
+.status-lights i:last-child { opacity: .48; }
+.arcade-screen { display: block; width: calc(100% - 1.25rem); height: auto; margin: .625rem; border: 1px solid var(--edge); background: var(--screen); }
+.arcade-status { display: flex; gap: 0 .7rem; flex-wrap: wrap; margin: 0; padding: 0 .75rem .65rem; color: var(--ice); font: 650 .65rem/1.5 var(--mono); letter-spacing: .065em; }
+.arcade-status i { color: var(--cyan); font-style: normal; }
+.skills-heading { display: flex; align-items: center; gap: .75rem; margin-block-end: .8rem; }
+.skills-heading h2 { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.2; }
+.skills-heading::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, #5c7aac, var(--edge)); }
+.skill-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; list-style: none; margin: 0; padding: 0; }
+.skill-card { --stripe: var(--cyan); display: flex; min-width: 0; flex-direction: column; border: 2px solid var(--edge); background: var(--panel); box-shadow: .2rem .2rem 0 #05070c; }
+.skill-card:nth-child(2), .skill-card:nth-child(4) { --stripe: var(--electric); }
+.skill-card:nth-child(3), .skill-card:nth-child(5) { --stripe: var(--ice); }
+.marquee { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0; padding: .42rem .65rem; background-color: var(--stripe); }
+.marquee svg { width: 1rem; height: 1rem; flex: 0 0 auto; }
+.skill-screen { flex: 1; margin: .45rem; padding: .55rem .7rem; border: 1px solid #2d4161; background: var(--screen); }
+.skill-screen h3 { margin: 0 0 .18rem; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.skill-screen p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.foot { display: grid; gap: .85rem; margin-block-start: 1.75rem; padding-block: 1.15rem 1.7rem; border-top: 1px solid var(--edge); text-align: center; }
+.foot-note { max-width: 42ch; margin: 0 auto; color: var(--muted); font-size: .875rem; }
+.foot-note strong { display: block; margin-block-end: .2rem; color: var(--ice); font: 700 .95rem/1.45 var(--mono); }
+.contact-list { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; list-style: none; margin: 0; padding: 0; }
+.contact-list li { display: grid; place-items: center; width: 2.15rem; height: 2.15rem; border: 1px solid var(--edge); background: var(--panel); }
+.contact-icon { width: 1.05rem; height: 1.05rem; color: var(--ice); }
+@media (max-width: 48rem) {
+  .hero { grid-template-columns: 1fr; }
+  .arcade { width: min(100%, 24rem); }
+  .skill-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 37rem) {
+  .skill-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="frame mast">
+  <p class="mark" aria-hidden="true">PB<span>.</span></p>
+  <nav aria-label="On this page"><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+<main class="frame" id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="name">
+    <div class="hero-copy">
+      <p class="eyebrow">Web backend developer</p>
+      <h1 id="name" aria-label="Pablo Bernardo"><span>pablo</span>bernardo</h1>
+      <p class="intro">I work on the server side of web applications. I write scripts for repetitive tasks and use automated checks to catch problems before changes ship.</p>
+      <a class="hero-link" href="#skills">Explore skills <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="arcade" aria-hidden="true">
+      <div class="arcade-header">Developer mode <span class="status-lights"><i></i><i></i><i></i></span></div>
+      <svg class="arcade-screen" viewBox="0 0 320 148" focusable="false">
+        <defs>
+          <pattern id="pixel-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 .5H.5V12" fill="none" stroke="#1c3251"/></pattern>
+          <pattern id="scan-lines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5h4" stroke="#060b16" opacity=".28"/></pattern>
+        </defs>
+        <rect width="320" height="148" fill="#0c1425"/>
+        <rect x="12" y="12" width="296" height="124" fill="url(#pixel-grid)"/>
+        <path d="M106 47H73V31H49m57 66H79v19H42m172-65h24V32h39m-63 63h30v20h24m-103 10v12" fill="none" stroke="#4c739c" stroke-width="2"/>
+        <path d="M42 27h8v8h-8zm-8 85h8v8h-8zm243-84h8v8h-8zm-9 83h8v8h-8zM161 135h8v8h-8z" fill="#66e4f2"/>
+        <path d="M111 22h100v8h8v88h-8v8H111v-8h-8V30h8z" fill="#060b16" transform="translate(5 6)"/>
+        <path d="M111 22h100v8h8v88h-8v8H111v-8h-8V30h8z" fill="#193555" stroke="#7aa9dc" stroke-width="2"/>
+        <path d="M112 40h98v68h-98z" fill="#0c1a30"/>
+        <path d="M127 32h5m5 0h5m5 0h5m-14 84h46" stroke="#7aa9dc" stroke-width="2"/>
+        <path d="M137 58h6v6h-6zm-6 6h6v6h-6zm-6 6h6v6h-6zm6 6h6v6h-6zm6 6h6v6h-6zm36-30h6v12h-6zm-6 12h6v12h-6zm-6 12h6v12h-6zm-6 12h6v8h-6zm31-30h6v6h-6zm6 6h6v6h-6zm6 6h6v6h-6zm-6 6h6v6h-6zm-6 6h6v6h-6z" fill="#66e4f2"/>
+        <rect width="320" height="148" fill="url(#scan-lines)"/>
+      </svg>
+      <p class="arcade-status">BUILD <i>◆</i> TEST <i>◆</i> SHIP</p>
+    </div>
+  </section>
+  <section class="skills" id="skills" aria-labelledby="skills-title">
+    <div class="skills-heading"><h2 id="skills-title">Skill select</h2></div>
+    <ul class="skill-cards" role="list">
+      <li class="skill-card">
+        <p class="marquee" aria-hidden="true">01 / Server <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></p>
+        <div class="skill-screen"><h3>Backend &amp; data</h3><p>Server-side logic, APIs, and data access.</p></div>
+      </li>
+      <li class="skill-card">
+        <p class="marquee" aria-hidden="true">02 / Web <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-12 0v11m3-7h5m-5 3h3"/></svg></p>
+        <div class="skill-screen"><h3>Web interfaces &amp; content</h3><p>Web interfaces and content management.</p></div>
+      </li>
+      <li class="skill-card">
+        <p class="marquee" aria-hidden="true">03 / Systems <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M6 7h2m-2 10h2m7-10h3m-3 10h3"/></svg></p>
+        <div class="skill-screen"><h3>Infrastructure</h3><p>Containers, web servers, and application environments.</p></div>
+      </li>
+      <li class="skill-card">
+        <p class="marquee" aria-hidden="true">04 / Workflow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></p>
+        <div class="skill-screen"><h3>Terminal automation</h3><p>Scripts and repeatable command-line workflows.</p></div>
+      </li>
+      <li class="skill-card">
+        <p class="marquee" aria-hidden="true">05 / Checks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg></p>
+        <div class="skill-screen"><h3>Testing &amp; CI</h3><p>Automated tests and continuous integration.</p></div>
+      </li>
+      <li class="skill-card">
+        <p class="marquee" aria-hidden="true">06 / AI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" focusable="false"><path d="m11 3 2.4 5.6L19 11l-5.6 2.4L11 19l-2.4-5.6L3 11l5.6-2.4L11 3Zm7 14h5m-2.5-2.5v5"/></svg></p>
+        <div class="skill-screen"><h3>AI-assisted development</h3><p>AI-assisted coding, with changes reviewed and tested.</p></div>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer id="contact" class="frame foot" aria-label="Contact">
+  <p class="foot-note">
+    <strong>pablobernardo.com</strong>
+    For collaborations, questions, or just to say hello.
+  </p>
+  <ul class="contact-list" role="list" aria-label="Contact channels">
+    <li title="Website"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span class="sr-only">Website</span></li>
+    <li title="LinkedIn"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5.5" cy="5.5" r="1.75"/><path d="M4 9h3v11H4zm5 0h3v1.5c.6-1 1.8-1.8 3.3-1.8 3 0 4.7 1.8 4.7 5V20h-3v-6c0-1.6-.7-2.5-2-2.5-1.5 0-3 1-3 2.8V20H9z"/></svg><span class="sr-only">LinkedIn</span></li>
+    <li title="X / Twitter"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 1.2h3.7l-8 9.1L24 22.8h-7.4l-5.8-7.5-6.6 7.5H.5l8.6-9.8L0 1.2h7.6l5.2 6.9zm-1.3 19.4h2L6.5 3.2H4.3z"/></svg><span class="sr-only">X / Twitter</span></li>
+    <li title="YouTube"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg><span class="sr-only">YouTube</span></li>
+    <li title="Instagram"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span class="sr-only">Instagram</span></li>
+    <li title="Facebook"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 22v-9h3l.5-3.5H14V7.2c0-1 .4-1.7 1.8-1.7H18V2.4A22 22 0 0 0 15.1 2C12.2 2 10 3.8 10 7v2.5H7V13h3v9z"/></svg><span class="sr-only">Facebook</span></li>
+  </ul>
+</footer>
+</body>
+</html>

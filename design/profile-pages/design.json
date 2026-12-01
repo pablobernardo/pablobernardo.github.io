@@ -1,0 +1,27 @@
+{
+  "title": "Pablo Bernardo — GitHub Pages portfolio",
+  "brief": "Three design references for the personal site. Dark Skills and Arcade Skills are earlier explorations; Neon Arcade is the selected design.",
+  "artboards": [
+    {
+      "file": "02-terminal-desk.html",
+      "title": "Dark skills landing",
+      "tradeoff": "Six brief skill cards cover both what Pablo builds and how he works, including AI-assisted development. The grid adds a second row on desktop and more scrolling on mobile, without listing projects or tools.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "04-arcade-skills.html",
+      "title": "Arcade skills landing",
+      "tradeoff": "Recasts the six skills as arcade cabinets with lit marquees, a pixel-art screen, and a cool blue palette. More expressive than the dark landing, with extra space for the illustration on mobile.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "05-neon-arcade.html",
+      "title": "Neon arcade landing",
+      "tradeoff": "Brings the original Skill Select energy back with six distinct neon marquees, a multicolor pixel-art screen, and a bright skills link. More playful than the blue arcade direction, with the same content and layout.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

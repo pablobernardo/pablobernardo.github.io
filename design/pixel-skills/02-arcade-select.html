@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Arcade Skill Select — Pablo Bernardo</title>
+<style>
+  :root {
+    --bg: #0a0a12;
+    --ink: #f2f4ff;
+    --ink-dim: #8b93b8;
+    --neon-1: #00e5ff;
+    --neon-2: #ff2e88;
+    --neon-3: #ffe14d;
+    --neon-4: #7cff4f;
+    --neon-5: #ff7a1a;
+    --card: #14141f;
+    --edge: #2a2a3d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    padding: 40px 32px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 2px, transparent 2px 4px);
+    z-index: 5;
+  }
+  header.title { text-align: center; }
+  header.title h1 {
+    font-size: 58px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-shadow: 4px 4px 0 var(--neon-2), 8px 8px 0 rgba(255,46,136,.25);
+  }
+  header.title p {
+    margin-top: 14px;
+    color: var(--ink-dim);
+    font-size: 14px;
+    letter-spacing: 3px;
+  }
+  header.title p b { color: var(--neon-1); font-weight: 700; }
+  .cabinets {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    width: min(1320px, 100%);
+  }
+  .cab {
+    background: var(--card);
+    border: 3px solid var(--edge);
+    padding: 0 0 18px;
+    text-align: center;
+    position: relative;
+  }
+  .cab a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+  }
+  .marquee {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 8px;
+    border-bottom: 3px solid var(--edge);
+  }
+  .screen {
+    margin: 14px 12px 0;
+    border: 3px solid var(--edge);
+    background: #050508;
+    padding: 16px 10px;
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+  }
+  .chip {
+    width: auto;
+    max-width: 100%;
+    padding: 8px 10px;
+    font-size: clamp(9px, 1.05vw, 12px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: 2px solid;
+    background: rgba(255,255,255,.03);
+    overflow-wrap: anywhere;
+  }
+  .cab ul { list-style: none; }
+  .cab-1 .marquee { background: var(--neon-1); color: #04252a; }
+  .cab-1 .chip { color: var(--neon-1); border-color: var(--neon-1); }
+  .cab-2 .marquee { background: var(--neon-2); color: #2a0410; }
+  .cab-2 .chip { color: var(--neon-2); border-color: var(--neon-2); }
+  .cab-3 .marquee { background: var(--neon-3); color: #2a2204; }
+  .cab-3 .chip { color: var(--neon-3); border-color: var(--neon-3); }
+  .cab-4 .marquee { background: var(--neon-4); color: #10300a; }
+  .cab-4 .chip { color: var(--neon-4); border-color: var(--neon-4); }
+  .cab-5 .marquee { background: var(--neon-5); color: #2a1404; }
+  .cab-5 .chip { color: var(--neon-5); border-color: var(--neon-5); }
+  .cab a:hover, .cab a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .cab a:hover .screen, .cab a:focus-visible .screen { background: #101020; }
+  footer.start { text-align: center; }
+  footer.start p.pts {
+    color: var(--ink-dim);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  footer.start a.start-btn {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--neon-3);
+    text-decoration: none;
+    border: 3px solid var(--neon-3);
+    padding: 12px 34px;
+  }
+  footer.start a.start-btn:hover,
+  footer.start a.start-btn:focus-visible {
+    background: var(--neon-3);
+    color: #2a2204;
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    footer.start a.start-btn { animation: blink 1.2s steps(2, start) infinite; }
+    @keyframes blink { 50% { border-color: rgba(255,225,77,.25); color: rgba(255,225,77,.4); } }
+  }
+  @media (max-width: 1100px) {
+    .cabinets { grid-template-columns: repeat(2, 1fr); }
+    header.title h1 { font-size: 40px; letter-spacing: 5px; }
+    .chip { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<header class="title">
+  <h1>Skill Select</h1>
+  <p>PLAYER 1 — <b>PABLO BERNARDO</b> · WEB BACKEND DEVELOPER · ALWAYS LEARNING, ALWAYS BUILDING</p>
+</header>
+
+<h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Skill categories</h1>
+<section class="cabinets" aria-label="Skill categories">
+  <article class="cab cab-1">
+    <a href="https://github.com/pablobernardo" aria-label="Backend skills: PHP, Laravel, Java, Spring Boot">
+      <div class="marquee">1P Backend</div>
+      <div class="screen">
+        <ul>
+          <li class="chip">PHP</li>
+          <li class="chip">LARAVEL</li>
+          <li class="chip">JAVA</li>
+          <li class="chip">SPRING BOOT</li>
+        </ul>
+      </div>
+    </a>
+  </article>
+  <article class="cab cab-2">
+    <a href="https://github.com/pablobernardo" aria-label="Frontend and UI skills: Filament, Vaadin, TypeScript, React">
+      <div class="marquee">2P Frontend/UI</div>
+      <div class="screen">
+        <ul>
+          <li class="chip">FILAMENT</li>
+          <li class="chip">VAADIN</li>
+          <li class="chip">TYPESCRIPT</li>
+          <li class="chip">REACT</li>
+        </ul>
+      </div>
+    </a>
+  </article>
+  <article class="cab cab-3">
+    <a href="https://github.com/pablobernardo" aria-label="Database skills: MySQL, PostgreSQL, Redis, MS SQL">
+      <div class="marquee">3P Databases</div>
+      <div class="screen">
+        <ul>
+          <li class="chip">MYSQL</li>
+          <li class="chip">POSTGRESQL</li>
+          <li class="chip">REDIS</li>
+          <li class="chip">MS SQL</li>
+        </ul>
+      </div>
+    </a>
+  </article>
+  <article class="cab cab-4">
+    <a href="https://github.com/pablobernardo" aria-label="Infrastructure skills: Docker, Nginx, Apache, Proxmox">
+      <div class="marquee">4P Infra</div>
+      <div class="screen">
+        <ul>
+          <li class="chip">DOCKER</li>
+          <li class="chip">NGINX</li>
+          <li class="chip">APACHE</li>
+          <li class="chip">PROXMOX</li>
+        </ul>
+      </div>
+    </a>
+  </article>
+  <article class="cab cab-5">
+    <a href="https://github.com/pablobernardo" aria-label="CMS skills: WordPress, WooCommerce">
+      <div class="marquee">5P CMS</div>
+      <div class="screen">
+        <ul>
+          <li class="chip">WORDPRESS</li>
+          <li class="chip">WOOCOMMERCE</li>
+        </ul>
+      </div>
+    </a>
+  </article>
+</section>
+
+<footer class="start">
+  <p class="pts">INSERT COIN · HIGH SCORE: ALWAYS LEARNING</p>
+  <a class="start-btn" href="https://pablobernardo.com">PRESS START</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RPG Inventory — Pablo Bernardo Skills</title>
+<style>
+  :root {
+    --bg: #10121f;
+    --panel: #1c2033;
+    --panel-edge: #2c3352;
+    --ink: #e8ecff;
+    --ink-dim: #9aa3c7;
+    --gold: #f5c542;
+    --c-backend: #7f5af0;
+    --c-frontend: #2cb67d;
+    --c-db: #ef4565;
+    --c-infra: #58a6ff;
+    --c-cms: #ff8906;
+    --shadow: #05060c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--ink);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .console {
+    width: 1160px;
+    background: var(--panel);
+    border: 4px solid var(--panel-edge);
+    box-shadow: 0 0 0 4px var(--shadow), 8px 8px 0 4px var(--shadow);
+    padding: 28px 32px;
+  }
+  header.character {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 4px solid var(--panel-edge);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+  .portrait {
+    width: 72px; height: 72px; flex: none;
+    image-rendering: pixelated;
+  }
+  .who h1 {
+    font-size: 26px;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 var(--shadow);
+  }
+  .who p {
+    color: var(--ink-dim);
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .who p strong { color: var(--gold); font-weight: 700; }
+  .xp {
+    margin-left: auto;
+    text-align: right;
+    font-size: 12px;
+    color: var(--ink-dim);
+  }
+  .xp-bar {
+    width: 220px; height: 14px; margin-top: 6px;
+    background: var(--shadow);
+    border: 2px solid var(--panel-edge);
+    padding: 2px;
+  }
+  .xp-bar span {
+    display: block; height: 100%;
+    background: repeating-linear-gradient(90deg, var(--gold) 0 6px, #d9a520 6px 8px);
+  }
+  h2.sr-only {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .inventory { display: grid; gap: 18px; }
+  section.category { border: 3px solid var(--panel-edge); padding: 12px 14px 16px; }
+  .cat-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cat-head svg { image-rendering: pixelated; flex: none; }
+  .cat-head h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  section.category ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 128px);
+    gap: 10px;
+  }
+  .slot {
+    width: 128px;
+    border: 3px solid var(--panel-edge);
+    background: var(--shadow);
+    padding: 8px 6px 7px;
+    text-align: center;
+    display: block;
+  }
+  a.slot { text-decoration: none; color: inherit; }
+  .slot .abbr {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,.6);
+  }
+  .slot .abbr svg { display: block; margin: 0 auto; }
+  .slot .name {
+    display: block;
+    font-size: 10px;
+    color: var(--ink-dim);
+    margin-top: 4px;
+    letter-spacing: .5px;
+  }
+  .slot:hover, .slot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .bk .slot .abbr { color: #b9a3ff; }
+  .bk { box-shadow: inset 4px 0 0 var(--c-backend); }
+  .fe .slot .abbr { color: #7fe0bd; }
+  .fe { box-shadow: inset 4px 0 0 var(--c-frontend); }
+  .db .slot .abbr { color: #ff8fa5; }
+  .db { box-shadow: inset 4px 0 0 var(--c-db); }
+  .in .slot .abbr { color: #9ecbff; }
+  .in { box-shadow: inset 4px 0 0 var(--c-infra); }
+  .cm .slot .abbr { color: #ffb45e; }
+  .cm { box-shadow: inset 4px 0 0 var(--c-cms); }
+  footer.menu {
+    margin-top: 22px;
+    border-top: 4px solid var(--panel-edge);
+    padding-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  footer.menu .prompt { color: var(--gold); font-size: 13px; letter-spacing: 2px; }
+  footer.menu ul { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; }
+  footer.menu a {
+    color: var(--ink);
+    font-size: 12px;
+    text-decoration: none;
+    border: 2px solid var(--panel-edge);
+    padding: 5px 10px;
+    display: inline-block;
+  }
+  footer.menu a:hover, footer.menu a:focus-visible {
+    background: var(--panel-edge);
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .xp-bar span { animation: fill 1.2s steps(12) both; }
+    @keyframes fill { from { width: 0; } to { width: 100%; } }
+  }
+</style>
+</head>
+<body>
+<main class="console">
+  <header class="character">
+    <svg class="portrait" width="72" height="72" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">
+      <rect width="9" height="9" fill="#05060c"/>
+      <rect x="3" y="1" width="3" height="1" fill="#f0c8a0"/>
+      <rect x="2" y="2" width="5" height="3" fill="#f0c8a0"/>
+      <rect x="2" y="1" width="5" height="1" fill="#2b2b2b"/>
+      <rect x="3" y="3" width="1" height="1" fill="#1a1a2e"/>
+      <rect x="5" y="3" width="1" height="1" fill="#1a1a2e"/>
+      <rect x="4" y="4" width="1" height="1" fill="#c98f6f"/>
+      <rect x="3" y="5" width="3" height="1" fill="#f0c8a0"/>
+      <rect x="2" y="6" width="5" height="2" fill="#7f5af0"/>
+      <rect x="1" y="6" width="1" height="2" fill="#f0c8a0"/>
+      <rect x="7" y="6" width="1" height="2" fill="#f0c8a0"/>
+      <rect x="2" y="8" width="2" height="1" fill="#2b2b2b"/>
+      <rect x="5" y="8" width="2" height="1" fill="#2b2b2b"/>
+    </svg>
+    <div class="who">
+      <h1>PABLO BERNARDO</h1>
+      <p><strong>Class:</strong> Web Backend Developer &nbsp;·&nbsp; <em>"Always learning, always building."</em></p>
+    </div>
+    <div class="xp">
+      <span>LEARNING XP</span>
+      <div class="xp-bar" role="presentation"><span></span></div>
+    </div>
+  </header>
+
+  <h2 class="sr-only">Skill inventory by category</h2>
+  <div class="inventory">
+
+    <section class="category bk" aria-labelledby="h-backend">
+      <div class="cat-head">
+        <svg width="24" height="24" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="6" y="0" width="2" height="2" fill="#b9a3ff"/>
+          <rect x="5" y="1" width="2" height="2" fill="#7f5af0"/>
+          <rect x="4" y="2" width="2" height="2" fill="#7f5af0"/>
+          <rect x="3" y="3" width="2" height="2" fill="#b9a3ff"/>
+          <rect x="2" y="4" width="2" height="1" fill="#f5c542"/>
+          <rect x="1" y="5" width="2" height="1" fill="#f5c542"/>
+          <rect x="0" y="6" width="2" height="2" fill="#f5c542"/>
+        </svg>
+        <h3 id="h-backend">Backend</h3>
+      </div>
+      <ul>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="PHP logo"><rect x="2" y="2" width="8" height="8" fill="#777bb3"/><rect x="1" y="3" width="10" height="6" fill="#777bb3"/><rect x="3" y="1" width="6" height="1" fill="#777bb3"/><rect x="3" y="10" width="6" height="1" fill="#777bb3"/><text x="6" y="7.6" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="4.2" font-weight="bold" fill="#ffffff">php</text></svg></span><span class="name">PHP</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Laravel logo"><rect x="3" y="1" width="3" height="9" fill="#ff2d20"/><rect x="3" y="8" width="8" height="3" fill="#ff2d20"/><rect x="9" y="8" width="2" height="3" fill="#b32c1c"/></svg></span><span class="name">Laravel</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Java logo: pixel-art coffee cup">
+            <rect x="4" y="0" width="1" height="2" fill="#f89820"/>
+            <rect x="7" y="0" width="1" height="2" fill="#f89820"/>
+            <rect x="2" y="4" width="7" height="1" fill="#7ba7c9"/>
+            <rect x="2" y="5" width="7" height="4" fill="#5382a1"/>
+            <rect x="3" y="9" width="5" height="1" fill="#5382a1"/>
+            <rect x="9" y="5" width="2" height="1" fill="#5382a1"/>
+            <rect x="10" y="6" width="1" height="1" fill="#5382a1"/>
+            <rect x="9" y="7" width="2" height="1" fill="#5382a1"/>
+            <rect x="3" y="10" width="5" height="1" fill="#1a4a7a"/>
+          </svg></span><span class="name">Java</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Spring Boot logo"><rect x="3" y="1" width="6" height="1" fill="#6db33f"/><rect x="1" y="3" width="1" height="6" fill="#6db33f"/><rect x="10" y="3" width="1" height="6" fill="#6db33f"/><rect x="3" y="10" width="6" height="1" fill="#6db33f"/><rect x="2" y="2" width="8" height="8" fill="#6db33f"/><rect x="3" y="8" width="1" height="1" fill="#ffffff"/><rect x="4" y="7" width="1" height="1" fill="#ffffff"/><rect x="5" y="6" width="1" height="1" fill="#ffffff"/><rect x="6" y="5" width="1" height="1" fill="#ffffff"/><rect x="7" y="4" width="1" height="1" fill="#ffffff"/><rect x="8" y="3" width="1" height="1" fill="#ffffff"/><rect x="8" y="5" width="1" height="1" fill="#ffffff"/></svg></span><span class="name">Spring Boot</span></li>
+      </ul>
+    </section>
+
+    <section class="category fe" aria-labelledby="h-frontend">
+      <div class="cat-head">
+        <svg width="24" height="24" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="1" width="6" height="6" fill="#2cb67d"/>
+          <rect x="2" y="2" width="2" height="1" fill="#0f1220"/>
+          <rect x="4" y="2" width="1" height="1" fill="#0f1220"/>
+          <rect x="2" y="4" width="1" height="1" fill="#0f1220"/>
+          <rect x="4" y="3" width="1" height="1" fill="#0f1220"/>
+          <rect x="5" y="4" width="1" height="1" fill="#0f1220"/>
+          <rect x="3" y="5" width="2" height="1" fill="#0f1220"/>
+        </svg>
+        <h3 id="h-frontend">Frontend / UI</h3>
+      </div>
+      <ul>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Filament logo"><rect x="3" y="1" width="7" height="2" fill="#fbbf24"/><rect x="3" y="1" width="2" height="10" fill="#f59e0b"/><rect x="5" y="5" width="4" height="2" fill="#f59e0b"/></svg></span><span class="name">Filament</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Vaadin logo"><rect x="2" y="1" width="2" height="2" fill="#00b4f0"/><rect x="4" y="3" width="2" height="2" fill="#00b4f0"/><rect x="6" y="5" width="2" height="2" fill="#00b4f0"/><rect x="8" y="3" width="2" height="2" fill="#00b4f0"/><rect x="10" y="1" width="2" height="2" fill="#00b4f0"/></svg></span><span class="name">Vaadin</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" role="img" aria-label="TypeScript logo"><rect x="1" y="1" width="10" height="10" fill="#3178c6"/><text x="6" y="8" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="5" font-weight="bold" fill="#ffffff">TS</text></svg></span><span class="name">TypeScript</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="React logo"><rect x="5" y="5" width="2" height="2" fill="#61dafb"/><rect x="0" y="5" width="12" height="1" fill="#61dafb"/><rect x="2" y="2" width="1" height="1" fill="#61dafb"/><rect x="3" y="3" width="1" height="1" fill="#61dafb"/><rect x="4" y="4" width="1" height="1" fill="#61dafb"/><rect x="7" y="7" width="1" height="1" fill="#61dafb"/><rect x="8" y="8" width="1" height="1" fill="#61dafb"/><rect x="9" y="9" width="1" height="1" fill="#61dafb"/><rect x="9" y="2" width="1" height="1" fill="#61dafb"/><rect x="8" y="3" width="1" height="1" fill="#61dafb"/><rect x="7" y="4" width="1" height="1" fill="#61dafb"/><rect x="4" y="7" width="1" height="1" fill="#61dafb"/><rect x="3" y="8" width="1" height="1" fill="#61dafb"/><rect x="2" y="9" width="1" height="1" fill="#61dafb"/></svg></span><span class="name">React</span></li>
+      </ul>
+    </section>
+
+    <section class="category db" aria-labelledby="h-db">
+      <div class="cat-head">
+        <svg width="24" height="24" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="0" width="4" height="1" fill="#ef4565"/>
+          <rect x="1" y="1" width="6" height="2" fill="#ef4565"/>
+          <rect x="2" y="3" width="1" height="1" fill="#ff8fa5"/>
+          <rect x="3" y="3" width="2" height="1" fill="#ff8fa5"/>
+          <rect x="1" y="4" width="6" height="1" fill="#ef4565"/>
+          <rect x="1" y="5" width="2" height="2" fill="#b23348"/>
+          <rect x="5" y="5" width="2" height="2" fill="#b23348"/>
+          <rect x="2" y="7" width="4" height="1" fill="#ef4565"/>
+        </svg>
+        <h3 id="h-db">Databases</h3>
+      </div>
+      <ul>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="MySQL logo"><rect x="2" y="2" width="8" height="2" fill="#f29111"/><rect x="1" y="3" width="10" height="1" fill="#f29111"/><rect x="2" y="4" width="8" height="6" fill="#00758f"/><rect x="2" y="6" width="8" height="1" fill="#005a70"/><rect x="3" y="10" width="6" height="1" fill="#00758f"/></svg></span><span class="name">MySQL</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="PostgreSQL logo: pixel elephant"><rect x="2" y="2" width="8" height="5" fill="#336791"/><rect x="3" y="3" width="2" height="2" fill="#5b8ac0"/><rect x="6" y="4" width="1" height="1" fill="#05060c"/><rect x="8" y="6" width="2" height="4" fill="#336791"/><rect x="7" y="9" width="1" height="1" fill="#336791"/><rect x="6" y="7" width="1" height="2" fill="#ffffff"/></svg></span><span class="name">PostgreSQL</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Redis logo"><rect x="3" y="1" width="6" height="2" fill="#d82c20"/><rect x="8" y="1" width="1" height="2" fill="#a61e14"/><rect x="2" y="4" width="8" height="2" fill="#d82c20"/><rect x="9" y="4" width="1" height="2" fill="#a61e14"/><rect x="3" y="7" width="6" height="2" fill="#d82c20"/><rect x="8" y="7" width="1" height="2" fill="#a61e14"/><rect x="4" y="9" width="4" height="1" fill="#a61e14"/></svg></span><span class="name">Redis</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" role="img" aria-label="MS SQL Server logo"><rect x="2" y="2" width="8" height="1" fill="#cc4b4b"/><rect x="1" y="3" width="10" height="6" fill="#a91d22"/><rect x="2" y="9" width="8" height="1" fill="#7c1418"/><text x="6" y="7.4" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="3.4" font-weight="bold" fill="#ffffff">SQL</text></svg></span><span class="name">MS SQL</span></li>
+      </ul>
+    </section>
+
+    <section class="category in" aria-labelledby="h-infra">
+      <div class="cat-head">
+        <svg width="24" height="24" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="2" width="6" height="1" fill="#58a6ff"/>
+          <rect x="1" y="4" width="6" height="1" fill="#58a6ff"/>
+          <rect x="1" y="6" width="6" height="1" fill="#58a6ff"/>
+          <rect x="2" y="1" width="1" height="1" fill="#9ecbff"/>
+          <rect x="4" y="3" width="1" height="1" fill="#9ecbff"/>
+          <rect x="3" y="5" width="1" height="1" fill="#9ecbff"/>
+        </svg>
+        <h3 id="h-infra">Infrastructure</h3>
+      </div>
+      <ul>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Docker logo: whale with containers"><rect x="2" y="3" width="2" height="2" fill="#7cc0f0"/><rect x="4" y="3" width="2" height="2" fill="#7cc0f0"/><rect x="6" y="3" width="2" height="2" fill="#7cc0f0"/><rect x="8" y="3" width="2" height="2" fill="#7cc0f0"/><rect x="1" y="6" width="9" height="3" fill="#2496ed"/><rect x="10" y="4" width="2" height="1" fill="#2496ed"/><rect x="11" y="5" width="1" height="2" fill="#2496ed"/></svg></span><span class="name">Docker</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Nginx logo"><rect x="2" y="1" width="2" height="10" fill="#009639"/><rect x="8" y="1" width="2" height="10" fill="#009639"/><rect x="4" y="2" width="2" height="2" fill="#009639"/><rect x="5" y="3" width="2" height="2" fill="#009639"/><rect x="6" y="4" width="2" height="2" fill="#009639"/><rect x="7" y="5" width="2" height="2" fill="#009639"/></svg></span><span class="name">Nginx</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Apache logo: red feather"><rect x="8" y="1" width="2" height="2" fill="#d22128"/><rect x="7" y="2" width="2" height="2" fill="#d22128"/><rect x="6" y="3" width="2" height="2" fill="#d22128"/><rect x="5" y="4" width="2" height="2" fill="#d22128"/><rect x="4" y="5" width="2" height="2" fill="#d22128"/><rect x="3" y="6" width="2" height="2" fill="#d22128"/><rect x="2" y="7" width="2" height="2" fill="#d22128"/><rect x="6" y="3" width="1" height="1" fill="#ffffff"/><rect x="4" y="5" width="1" height="1" fill="#ffffff"/><rect x="1" y="9" width="2" height="2" fill="#8c161c"/></svg></span><span class="name">Apache</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" role="img" aria-label="Proxmox logo"><rect x="2" y="2" width="2" height="2" fill="#e57000"/><rect x="3" y="3" width="2" height="2" fill="#e57000"/><rect x="4" y="4" width="2" height="2" fill="#e57000"/><rect x="5" y="5" width="2" height="2" fill="#e57000"/><rect x="6" y="6" width="2" height="2" fill="#e57000"/><rect x="7" y="7" width="2" height="2" fill="#e57000"/><rect x="8" y="8" width="2" height="2" fill="#e57000"/><rect x="8" y="2" width="2" height="2" fill="#e57000"/><rect x="7" y="3" width="2" height="2" fill="#e57000"/><rect x="6" y="4" width="2" height="2" fill="#e57000"/><rect x="4" y="6" width="2" height="2" fill="#e57000"/><rect x="3" y="7" width="2" height="2" fill="#e57000"/><rect x="2" y="8" width="2" height="2" fill="#e57000"/></svg></span><span class="name">Proxmox</span></li>
+      </ul>
+    </section>
+
+    <section class="category cm" aria-labelledby="h-cms">
+      <div class="cat-head">
+        <svg width="24" height="24" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="2" width="6" height="1" fill="#ff8906"/>
+          <rect x="0" y="3" width="8" height="4" fill="#ff8906"/>
+          <rect x="2" y="4" width="4" height="1" fill="#0f1220"/>
+          <rect x="1" y="7" width="2" height="1" fill="#b35f04"/>
+          <rect x="5" y="7" width="2" height="1" fill="#b35f04"/>
+        </svg>
+        <h3 id="h-cms">CMS</h3>
+      </div>
+      <ul>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" role="img" aria-label="WordPress logo"><rect x="2" y="2" width="8" height="8" fill="#21759b"/><rect x="3" y="1" width="6" height="1" fill="#21759b"/><rect x="3" y="10" width="6" height="1" fill="#21759b"/><rect x="1" y="3" width="1" height="6" fill="#21759b"/><rect x="10" y="3" width="1" height="6" fill="#21759b"/><text x="6" y="8" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="4.6" font-weight="bold" fill="#ffffff">W</text></svg></span><span class="name">WordPress</span></li>
+        <li class="slot"><span class="abbr"><svg width="36" height="36" viewBox="0 0 12 12" role="img" aria-label="WooCommerce logo"><rect x="2" y="1" width="8" height="1" fill="#7f54b3"/><rect x="1" y="2" width="10" height="7" fill="#7f54b3"/><rect x="2" y="9" width="8" height="1" fill="#7f54b3"/><rect x="2" y="10" width="3" height="1" fill="#7f54b3"/><rect x="7" y="10" width="3" height="1" fill="#7f54b3"/><text x="6" y="6.8" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="3.8" font-weight="bold" fill="#ffffff">Woo</text></svg></span><span class="name">WooCommerce</span></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <footer class="menu">
+    <span class="prompt">&gt; CONTINUE?</span>
+    <nav aria-label="Contact links">
+      <ul>
+        <li><a href="https://pablobernardo.com">WEB</a></li>
+        <li><a href="https://github.com/pablobernardo">GITHUB</a></li>
+        <li><a href="https://twitter.com/pabs_dx">TWITTER</a></li>
+        <li><a href="https://www.linkedin.com/in/pablo-bernardo/">LINKEDIN</a></li>
+        <li><a href="https://youtube.com/@pabs_dx">YOUTUBE</a></li>
+        <li><a href="https://instagram.com/pabs_dx">INSTAGRAM</a></li>
+      </ul>
+    </nav>
+  </footer>
+</main>
+</body>
+</html>
