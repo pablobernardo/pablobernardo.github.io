@@ -1,6 +1,6 @@
-# Neon Arcade
+# Pablo Bernardo
 
-Neon Arcade is Pablo Bernardo’s personal site: a short introduction, an interactive skills section, and contact links. This repository builds the site for [`pablobernardo.github.io`](https://pablobernardo.github.io/).
+Pablo Bernardo’s personal site brings together a short introduction, an interactive skills section, and contact links. Visit [`pablobernardo.github.io`](https://pablobernardo.github.io/).
 
 ## Edit and preview
 
@@ -23,7 +23,7 @@ Open [the local preview](http://127.0.0.1:4173/). No package installation is req
 
 ## Built with Gentle AI
 
-Neon Arcade is being built with [Gentle AI](https://github.com/Gentleman-Programming/gentle-ai#built-with-gentle-ai).
+This site was built with [Gentle AI](https://github.com/Gentleman-Programming/gentle-ai#built-with-gentle-ai).
 
 <a href="https://github.com/Gentleman-Programming/gentle-ai">
   <img width="220" src="https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/docs/assets/brand/built-with-gentle-ai.png" alt="Built with Gentle-AI" />

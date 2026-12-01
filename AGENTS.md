@@ -1,6 +1,6 @@
 # Repository instructions
 
-These instructions apply to the Neon Arcade user-site repository. The GitHub profile README is maintained separately; do not change that repository as part of this site's work.
+These instructions apply to Pablo Bernardo’s personal site repository. The GitHub profile README is maintained separately; do not change that repository as part of this site's work.
 
 ## Changes
 

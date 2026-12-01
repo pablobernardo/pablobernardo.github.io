@@ -1,4 +1,4 @@
-# Edit the Neon Arcade landing
+# Edit the personal site
 
 Edit [`data/profile.json`](../data/profile.json) to change the landing page. Use Node.js 24 to run the tests and build. Python 3 is only needed to serve the local preview.
 

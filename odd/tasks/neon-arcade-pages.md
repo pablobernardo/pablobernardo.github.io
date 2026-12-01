@@ -1,4 +1,4 @@
-# Neon Arcade Pages
+# Personal site
 
 Local build verified. Publication at [the root URL](https://pablobernardo.github.io/) is pending.
 
