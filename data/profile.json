@@ -1,0 +1,310 @@
+{
+  "profile": {
+    "name": "Pablo Bernardo",
+    "handle": {
+      "accent": "pablo",
+      "suffix": "bernardo"
+    },
+    "mark": "PB",
+    "player": "Player 01",
+    "role": "Web backend developer",
+    "intro": "Building server-side applications, automating repetitive work, and wrangling infrastructure. Turning ideas into tested changes, with AI as a sounding board."
+  },
+  "labels": {
+    "skip": "Skip to content",
+    "nav": "On this page",
+    "skills": "Skills",
+    "contact": "Contact",
+    "explore": "Explore skills",
+    "developerMode": "Developer mode",
+    "skillSelect": "Skill select",
+    "newTab": "Opens in a new tab.",
+    "loadout": "loadout",
+    "close": "Close details",
+    "contactNote": "Find me at the links below.",
+    "contactChannels": "Contact channels"
+  },
+  "footerCredit": {
+    "icon": "🌹",
+    "text": "Site built with",
+    "linkText": "Gentle AI",
+    "url": "https://github.com/Gentleman-Programming/gentle-ai"
+  },
+  "workflow": {
+    "description": "Development workflow: Start with an idea and discuss it with AI. Build and test in a loop. To rethink the approach, return to the discussion. When the result is ready, enjoy it.",
+    "idea": "Idea",
+    "discuss": {
+      "prefix": "D",
+      "accent": "AI",
+      "suffix": "SCUSS"
+    },
+    "build": "Build",
+    "test": "Test",
+    "enjoy": "Enjoy",
+    "rethink": "Rethink"
+  },
+  "skills": [
+    {
+      "id": "backend",
+      "tone": "backend",
+      "marquee": "Server",
+      "title": "Backend & data",
+      "summary": "Server-side logic, APIs, and data access.",
+      "description": "Building the logic behind web apps, designing APIs, and organizing the data they rely on.",
+      "groups": [
+        {
+          "label": "Backend",
+          "tools": [
+            {
+              "name": "PHP",
+              "url": "https://php.net/",
+              "icon": "php"
+            },
+            {
+              "name": "Laravel",
+              "url": "https://laravel.com/",
+              "icon": "laravel"
+            }
+          ]
+        },
+        {
+          "label": "Databases",
+          "tools": [
+            {
+              "name": "MySQL",
+              "url": "https://github.com/mysql/mysql-server",
+              "icon": "mysql"
+            },
+            {
+              "name": "PostgreSQL",
+              "url": "https://postgresql.org/",
+              "icon": "postgresql"
+            },
+            {
+              "name": "Redis",
+              "url": "https://redis.io/",
+              "icon": "redis"
+            },
+            {
+              "name": "SQL Server",
+              "url": "https://learn.microsoft.com/en-us/sql/sql-server/",
+              "icon": "sql-server"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "tone": "web",
+      "marquee": "Web",
+      "title": "Web interfaces & content",
+      "summary": "Web interfaces and content management.",
+      "description": "Building interfaces, admin panels, and storefronts that make everyday tasks easier.",
+      "groups": [
+        {
+          "label": "Interfaces",
+          "tools": [
+            {
+              "name": "Filament PHP",
+              "url": "https://filamentphp.com/",
+              "icon": "filament-php"
+            },
+            {
+              "name": "TypeScript",
+              "url": "https://typescriptlang.org/",
+              "icon": "typescript"
+            },
+            {
+              "name": "React",
+              "url": "https://react.dev/",
+              "icon": "react"
+            }
+          ]
+        },
+        {
+          "label": "Content & commerce",
+          "tools": [
+            {
+              "name": "WordPress",
+              "url": "https://wordpress.org/",
+              "icon": "wordpress"
+            },
+            {
+              "name": "WooCommerce",
+              "url": "https://woocommerce.com/",
+              "icon": "woocommerce"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "tone": "systems",
+      "marquee": "Systems",
+      "title": "Infrastructure",
+      "summary": "Containers, web servers, and application environments.",
+      "description": "Setting up environments to run web apps and services reliably.",
+      "groups": [
+        {
+          "label": "Application environments",
+          "tools": [
+            {
+              "name": "Docker",
+              "url": "https://www.docker.com/",
+              "icon": "docker"
+            },
+            {
+              "name": "Proxmox",
+              "url": "https://proxmox.com/en/proxmox-virtual-environment",
+              "icon": "proxmox"
+            }
+          ]
+        },
+        {
+          "label": "Web servers",
+          "tools": [
+            {
+              "name": "NGINX",
+              "url": "https://nginx.org/en/",
+              "icon": "nginx"
+            },
+            {
+              "name": "Apache",
+              "url": "https://httpd.apache.org/",
+              "icon": "apache"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "tone": "terminal",
+      "marquee": "Workflow",
+      "title": "Terminal automation",
+      "summary": "Scripts and repeatable command-line workflows.",
+      "description": "Turning repetitive manual tasks into commands and workflows that are easy to run again.",
+      "groups": [
+        {
+          "label": "Scripting",
+          "tools": [
+            {
+              "name": "Python",
+              "url": "https://python.org/",
+              "icon": "python"
+            },
+            {
+              "name": "Bash",
+              "url": "https://tiswww.case.edu/php/chet/bash/bashtop.html",
+              "icon": "bash"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "tone": "checks",
+      "marquee": "Checks",
+      "title": "Testing & CI",
+      "summary": "Automated tests and continuous integration.",
+      "description": "Testing how code behaves and automating checks to catch regressions before changes ship.",
+      "groups": [
+        {
+          "label": "Testing",
+          "tools": [
+            {
+              "name": "Pest",
+              "url": "https://pestphp.com/",
+              "icon": "pest"
+            },
+            {
+              "name": "Jest",
+              "url": "https://jestjs.io/",
+              "icon": "jest"
+            }
+          ]
+        },
+        {
+          "label": "Continuous integration",
+          "tools": [
+            {
+              "name": "GitHub Actions",
+              "url": "https://docs.github.com/actions",
+              "icon": "github-actions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "tone": "ai",
+      "marquee": "AI",
+      "title": "AI-assisted development",
+      "summary": "AI-assisted coding, with changes reviewed and tested.",
+      "description": "Exploring ideas with AI, then reviewing and testing the resulting code before shipping.",
+      "groups": [
+        {
+          "label": "AI-assisted tools",
+          "tools": [
+            {
+              "name": "Pi Agent",
+              "url": "https://pi.dev/",
+              "icon": "pi-agent"
+            },
+            {
+              "name": "Gentle Shell",
+              "url": "https://github.com/Gentleman-Programming/gentle-shell",
+              "icon": "gentle-shell"
+            },
+            {
+              "name": "Gentle AI",
+              "url": "https://github.com/Gentleman-Programming/gentle-ai",
+              "icon": "gentle-ai"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "label": "Website",
+      "url": "https://pablobernardo.com",
+      "icon": "website"
+    },
+    {
+      "label": "GitHub profile",
+      "url": "https://github.com/pablobernardo",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/pablo-bernardo/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://youtube.com/@pabs_dx",
+      "icon": "youtube"
+    },
+    {
+      "label": "X / Twitter",
+      "url": "https://twitter.com/pabs_dx",
+      "icon": "x"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/pabs_dx",
+      "icon": "instagram"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://facebook.com/pablo.bernardo",
+      "icon": "facebook"
+    }
+  ]
+}

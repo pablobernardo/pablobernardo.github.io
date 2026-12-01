@@ -1,0 +1,23 @@
+# Generated GitHub Pages site
+/dist/
+
+# Local design canvas state
+/design/**/comments.json
+/design/**/handoffs.json
+/design/**/.screenshots/
+
+# Local Pi runtime state
+.atl/
+.pi/
+
+# Local CodeGraph index
+/.codegraph/
+
+# macOS metadata and resource forks
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
