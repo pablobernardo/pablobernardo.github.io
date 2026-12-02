@@ -1,0 +1,13 @@
+{
+  "title": "Pablo Bernardo — GitHub profile README",
+  "brief": "A short profile README that leads to the personal site, with a single linked crop of the full Developer Mode panel.",
+  "artboards": [
+    {
+      "file": "01-linked-preview.html",
+      "title": "Short introduction + Developer Mode crop",
+      "tradeoff": "The full console and workflow show the site’s arcade style without shrinking the whole page. The text stands on its own, and the image links to the live site.",
+      "width": 1000,
+      "height": 760
+    }
+  ]
+}
