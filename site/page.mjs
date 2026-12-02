@@ -112,13 +112,13 @@ function renderContact(value, index) {
   const { label } = copy(contact, field, ['label']);
   const icon = contact.icon ?? 'website';
   const illustration = asset(artwork.contacts, icon, `${field}.icon`);
-  return `<li data-contact="${icon}" title="${label}"><a href="${link(contact.url, `${field}.url`)}">${illustration}<span class="sr-only">${label}</span></a></li>`;
+  return `<li data-contact="${icon}" title="${label}"><a href="${link(contact.url, `${field}.url`)}" target="_blank" rel="noopener noreferrer" aria-describedby="contact-link-note">${illustration}<span class="sr-only">${label}</span></a></li>`;
 }
 
 function renderFooterCredit(value) {
   const credit = record(value, 'footerCredit');
   const { icon, text: creditText, linkText } = copy(credit, 'footerCredit', ['icon', 'text', 'linkText']);
-  return `<p class="foot-credit"><span aria-hidden="true">${icon}</span> ${creditText} <a href="${link(credit.url, 'footerCredit.url')}">${linkText}</a></p>`;
+  return `<p class="foot-credit"><span aria-hidden="true">${icon}</span> ${creditText} <a href="${link(credit.url, 'footerCredit.url')}" target="_blank" rel="noopener noreferrer" aria-describedby="contact-link-note">${linkText}</a></p>`;
 }
 
 function renderWorkflow(value) {
@@ -201,6 +201,7 @@ export function renderPage(value) {
   </main>
   <footer id="contact" class="frame foot" aria-label="${labels.contact}">
     <p class="foot-note">${artwork.note}<span>${labels.contactNote}</span></p>
+    <p class="sr-only" id="contact-link-note">${labels.newTab}</p>
     <ul class="contact-list" role="list" aria-label="${labels.contactChannels}">
       ${contacts.join('\n      ')}
     </ul>${footerCredit ? `\n    ${footerCredit}` : ''}

@@ -49,13 +49,17 @@ test('builds a static, self-contained Neon Arcade page from the selected profile
       for (const { url } of tools) assert.ok(html.includes(href(url)), url);
     }
   }
-  assert.equal((html.match(/<li data-contact=/g) ?? []).length, profile.contacts.length);
-  for (const { url } of profile.contacts) assert.ok(html.includes(href(url)), url);
+  const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
+  const footerLink = (url) => `<a ${href(url)} target="_blank" rel="noopener noreferrer" aria-describedby="contact-link-note">`;
+  assert.ok(footer.includes(`<p class="sr-only" id="contact-link-note">${profile.labels.newTab}</p>`));
+  const trayEnd = footer.indexOf('</ul>', footer.indexOf('<ul class="contact-list"'));
+  const tray = footer.slice(0, trayEnd);
+  assert.equal((tray.match(/<li data-contact=/g) ?? []).length, profile.contacts.length);
+  for (const { url } of profile.contacts) assert.ok(tray.includes(footerLink(url)), url);
 
-  const trayEnd = html.indexOf('</ul>', html.indexOf('<ul class="contact-list"'));
-  const footerTail = html.slice(trayEnd, html.indexOf('</footer>', trayEnd));
+  const footerTail = footer.slice(trayEnd);
   if (profile.footerCredit) {
-    assert.ok(footerTail.includes('class="foot-credit"') && footerTail.includes(href(profile.footerCredit.url)));
+    assert.ok(footerTail.includes('class="foot-credit"') && footerTail.includes(footerLink(profile.footerCredit.url)));
   } else {
     assert.ok(!footerTail.includes('class="foot-credit"'));
   }
@@ -87,7 +91,7 @@ test('editing only the JSON regenerates the copy, ordering, and links without in
   assert.ok(after.includes('Reviewing the new changes.'));
   assert.ok(after.includes('href="https://example.com/tool?first=1&amp;second=2"'));
   assert.ok(after.includes('href="https://example.com/"'));
-  assert.ok(after.includes('<p class="foot-credit"><span aria-hidden="true">★</span> Built with &lt;care&gt; <a href="https://example.com/credit?x=1&amp;y=2">Build tools</a></p>'), 'Footer credit should be regenerated from the JSON');
+  assert.ok(after.includes('<p class="foot-credit"><span aria-hidden="true">★</span> Built with &lt;care&gt; <a href="https://example.com/credit?x=1&amp;y=2" target="_blank" rel="noopener noreferrer" aria-describedby="contact-link-note">Build tools</a></p>'), 'Footer credit should be regenerated from the JSON');
   assert.deepEqual([...after.matchAll(/aria-controls="([^"\n]+)-detail"/g)].map(([, id]) => id), profile.skills.map(({ id }) => id));
   assertBuilt(build(dir));
   assert.equal(await readFile(output, 'utf8'), after);
