@@ -4,7 +4,7 @@ A personal site with an introduction, interactive skill cards, and contact links
 
 **Visit the site: [pablobernardo.github.io](https://pablobernardo.github.io/)**
 
-![Developer Mode panel with a pixel-art terminal and an idea-to-test workflow](assets/profile/developer-mode.webp)
+<img width="520" src="assets/profile/developer-mode.webp" alt="Developer Mode panel with a pixel-art terminal and an idea-to-test workflow" />
 
 ## Maintain the site
 
