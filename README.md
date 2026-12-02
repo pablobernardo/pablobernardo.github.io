@@ -1,25 +1,20 @@
 # Pablo Bernardo
 
-Pablo Bernardo’s personal site brings together a short introduction, an interactive skills section, and contact links. Visit [`pablobernardo.github.io`](https://pablobernardo.github.io/).
+A personal site with an introduction, interactive skill cards, and contact links in a retro arcade style.
 
-## Edit and preview
+**Visit the site: [pablobernardo.github.io](https://pablobernardo.github.io/)**
 
-Edit [`data/profile.json`](data/profile.json) to update copy and links. With Node.js 24 and Python 3, run:
+![Developer Mode panel with a pixel-art terminal and an idea-to-test workflow](assets/profile/developer-mode.webp)
 
-```sh
-node --test tests/pages.test.mjs
-node scripts/build-pages.mjs
-python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
-```
+## Maintain the site
 
-Open [the local preview](http://127.0.0.1:4173/). No package installation is required. GitHub Actions regenerates and publishes only `dist/`; do not commit generated files.
+Use the [maintenance guide](docs/pages.md) to edit the content, preview and test changes locally, or publish with GitHub Pages.
 
 ## Project references
 
-- [Editing and publishing guide](docs/pages.md)
-- [Neon Arcade artboard](design/profile-pages/05-neon-arcade.html)
-- [Changelog](CHANGELOG.md)
-- [Task records](odd/README.md)
+- [Neon Arcade artboard](design/profile-pages/05-neon-arcade.html) — design reference for the published site.
+- [Changelog](CHANGELOG.md) — changes to the site.
+- [Task records](odd/README.md) — implementation history.
 
 ## Built with Gentle AI
 

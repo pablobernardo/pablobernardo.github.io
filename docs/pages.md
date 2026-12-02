@@ -1,16 +1,19 @@
-# Edit the personal site
+# Maintain the personal site
 
-Edit [`data/profile.json`](../data/profile.json) to change the landing page. Use Node.js 24 to run the tests and build. Python 3 is only needed to serve the local preview.
+Use this guide to edit the site, check a local build, and publish changes to GitHub Pages.
 
-```sh
-node --test tests/pages.test.mjs
-node scripts/build-pages.mjs
-python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
-```
+## Choose what to edit
 
-Open [the local preview](http://127.0.0.1:4173/). After an edit, run the build again and refresh the browser. The generated HTML, CSS, JavaScript, and favicon go in `dist/`; edit the source files, not the output. The favicon artwork is in [`site/favicon.svg`](../site/favicon.svg).
+| Path | What it contains |
+| --- | --- |
+| [`data/profile.json`](../data/profile.json) | Visible copy, accessible labels, and outbound links. |
+| [`site/`](../site/) | HTML templates, styles, interactions, and artwork, including the favicon. |
+| [`design/`](../design/) | Design references. Editing an artboard does not change the live site. |
+| [`assets/profile/`](../assets/profile/) | Images for repository documentation, not part of the site build. |
 
-## What to edit
+The build writes HTML, CSS, JavaScript, and the favicon to `dist/`. Edit the source files, not the output. Do not commit `dist/`.
+
+### Edit the profile data
 
 | JSON field | What it controls |
 | --- | --- |
@@ -31,12 +34,33 @@ To add a tool, append an object to the appropriate `tools` array:
 
 Use absolute HTTPS links. An omitted tool icon uses a generic pixel-art emblem; an omitted contact icon uses the globe. Existing icons are keyed in [`site/illustrations.mjs`](../site/illustrations.mjs). Each skill needs a unique lowercase `id`; its `tone` selects one of the existing skill illustrations and accent colors.
 
-The build validates the JSON before updating the output. If it fails, read the reported field, fix the JSON, and run it again.
+## Verify and preview locally
+
+From the repository root, use Node.js 24 to run the tests and build. No package installation is required.
+
+```sh
+node --test tests/pages.test.mjs
+node scripts/build-pages.mjs
+```
+
+The build validates the JSON before updating `dist/`. If it fails, fix the field named in the error and rerun the build.
+
+To preview the generated site, serve `dist/` locally with Python 3:
+
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local preview](http://127.0.0.1:4173/). After an edit, rebuild and refresh the browser. For layout or interaction changes, check narrow and wide layouts, keyboard access, visible focus, and reduced-motion behavior.
 
 ## Publish with GitHub Pages
 
-After approving publication, select **GitHub Actions** under **Settings → Pages → Build and deployment → Source** in the target repository. Use the [GitHub Pages workflow](../.github/workflows/pages.yml) on `main`.
+### First-time setup
 
-A pull request that changes the JSON, generator, or site assets tests and builds the site without publishing. Once the changes land on `main`, the workflow rebuilds and publishes only `dist/`. You can also run **GitHub Pages** manually from the Actions tab on `main`.
+In the repository settings, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. The project uses the [GitHub Pages workflow](../.github/workflows/pages.yml).
 
-For future content updates, edit `data/profile.json` in GitHub and merge the change to `main`. Do not commit generated files; the root `.gitignore` excludes `dist/`. The Actions run links to the live URL after a successful deployment.
+### Routine deployments
+
+The workflow runs for changes to `data/`, `site/`, the build script, the test file, or the workflow itself. On pull requests targeting `main`, it tests and builds without publishing. On pushes to `main`, it rebuilds and publishes only `dist/`.
+
+Changes only to the README, docs, screenshots, or artboards do not trigger deployment. To publish manually when needed, go to **Actions → GitHub Pages → Run workflow** and select `main`. The completed run links to the live site.
